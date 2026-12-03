@@ -531,7 +531,104 @@
     }
   }
 
-  // 9. Copyright Year
+  // 9. Testimonials Carousel (Horizontal Scroll-Snap)
+  const carousel = document.getElementById('testimonials-carousel');
+  if (carousel) {
+    const viewport = document.getElementById('testimonials-viewport');
+    const slides = Array.from(carousel.querySelectorAll('.testimonial-slide'));
+    const dots = Array.from(carousel.querySelectorAll('.carousel-dot'));
+    const prevBtn = document.getElementById('testimonials-prev');
+    const nextBtn = document.getElementById('testimonials-next');
+
+    if (viewport && slides.length > 0) {
+      let activeIndex = 0;
+      let scrollRafId = null;
+
+      function updateIndicators() {
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        const currentScroll = viewport.scrollLeft;
+
+        if (currentScroll <= 4) {
+          activeIndex = 0;
+        } else if (currentScroll >= maxScroll - 4) {
+          activeIndex = slides.length - 1;
+        } else {
+          let closestIndex = 0;
+          let closestDist = Infinity;
+          slides.forEach((slide, i) => {
+            const dist = Math.abs(slide.offsetLeft - currentScroll);
+            if (dist < closestDist) {
+              closestDist = dist;
+              closestIndex = i;
+            }
+          });
+          activeIndex = closestIndex;
+        }
+
+        dots.forEach((dot, i) => {
+          const isActive = i === activeIndex;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-selected', String(isActive));
+        });
+
+        if (prevBtn) prevBtn.disabled = currentScroll <= 4;
+        if (nextBtn) nextBtn.disabled = currentScroll >= maxScroll - 4;
+      }
+
+      function scrollToSlide(index) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, index));
+        const targetLeft = slides[clamped].offsetLeft;
+        viewport.scrollTo({
+          left: targetLeft,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => scrollToSlide(activeIndex - 1));
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => scrollToSlide(activeIndex + 1));
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const target = Number(dot.getAttribute('data-slide-to'));
+          if (!Number.isNaN(target)) {
+            scrollToSlide(target);
+          }
+        });
+      });
+
+      viewport.addEventListener(
+        'scroll',
+        () => {
+          if (scrollRafId === null) {
+            scrollRafId = window.requestAnimationFrame(() => {
+              updateIndicators();
+              scrollRafId = null;
+            });
+          }
+        },
+        { passive: true }
+      );
+
+      carousel.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          scrollToSlide(activeIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          scrollToSlide(activeIndex + 1);
+        }
+      });
+
+      window.addEventListener('resize', updateIndicators, { passive: true });
+      updateIndicators();
+    }
+  }
+
+  // 10. Copyright Year
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
