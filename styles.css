@@ -1684,19 +1684,17 @@ button {
 .impact-eyebrow {
   align-self: flex-start;
   display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+  align-items: flex-start;
+  gap: 0.36rem;
   max-width: calc(100% - 2.6rem);
   margin: 1.25rem 1.3rem 0.25rem;
   padding: 0;
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 500;
+  line-height: 1.35;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  letter-spacing: 0.04em;
   color: #7ef0b0;
 }
 
@@ -1704,6 +1702,7 @@ button {
   content: "";
   width: 6px;
   height: 6px;
+  margin-top: 0.36em;
   border-radius: 50%;
   background: #3ddc84;
   flex-shrink: 0;
@@ -1768,12 +1767,12 @@ button {
 
 .viz-release-grid {
   display: grid;
-  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-template-columns: repeat(13, minmax(0, 1fr));
   gap: 3px;
 }
 
 .viz-tick {
-  height: 9px;
+  height: 7px;
   border-radius: 3px;
   background: #3ddc84;
   opacity: 0.82;
@@ -2160,7 +2159,7 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fbbc05;
+  background: #3ddc84;
 }
 
 .award-title {
@@ -2387,6 +2386,7 @@ button {
 }
 
 .proof-card:hover {
+  transform: translate3d(0, -4px, 0);
   border-color: rgba(22, 138, 89, 0.36);
   box-shadow:
     -16px 30px 56px -24px rgba(19, 80, 56, 0.32),
@@ -2397,21 +2397,8 @@ button {
   position: relative;
   overflow: hidden;
   padding: 1.45rem clamp(1.5rem, 3vw, 2rem) 1.3rem;
-  background: linear-gradient(180deg, #e7f5ed 0%, #f2faf5 100%);
-  border-bottom: 1px solid rgba(19, 80, 56, 0.11);
-}
-
-.oss-card::before,
-.speaker-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4.5px;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(180deg, #135038 0%, #3ddc84 100%);
+  background: linear-gradient(180deg, #ddf1e6 0%, #ebf7f0 100%);
+  border-bottom: 1px solid rgba(19, 80, 56, 0.13);
 }
 
 .oss-card .proof-metric,
@@ -3013,7 +3000,7 @@ button {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #0d2e3d;
+  background: #0d3b28;
   border-bottom: 1px solid rgba(19, 80, 56, 0.12);
 }
 

@@ -627,12 +627,12 @@
   // 8. Micro Data-Visualizations & Interactive Proportional Career Ribbon
   const releaseGrid = document.getElementById('viz-release-grid');
   if (releaseGrid) {
-    // 54 months (4.5 years): 3 amber hotfix markers across the span
-    const hotfixIndices = new Set([11, 29, 44]);
+    // 52 weeks (1 full year): <5 low-criticality issue markers across the span
+    const lowCritIndices = new Set([8, 21, 35, 47]);
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < 54; i += 1) {
+    for (let i = 0; i < 52; i += 1) {
       const tick = document.createElement('span');
-      tick.className = hotfixIndices.has(i) ? 'viz-tick viz-tick--hotfix' : 'viz-tick';
+      tick.className = lowCritIndices.has(i) ? 'viz-tick viz-tick--hotfix' : 'viz-tick';
       frag.appendChild(tick);
     }
     releaseGrid.appendChild(frag);
