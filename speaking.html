@@ -19,12 +19,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://files.speakerdeck.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Outfit:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="styles.css?v=63">
-  <link rel="stylesheet" href="speaking.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=89">
+  <link rel="stylesheet" href="speaking.css?v=11">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -32,24 +34,48 @@
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand" id="brand-link">
-        <img src="assets/sergio-avatar.jpg" alt="" class="brand-mark" width="32" height="32" aria-hidden="true">
-        <span>Sergio Sastre Flórez</span>
-        <span class="brand-role">/ Lead Engineer</span>
-      </a>
+      <div class="header-start">
+        <button
+          type="button"
+          class="nav-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+        >
+          <svg class="nav-menu-icon nav-menu-icon--open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+          <svg class="nav-menu-icon nav-menu-icon--close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <a href="index.html" class="brand" id="brand-link">
+          <img src="assets/sergio-avatar.jpg" alt="" class="brand-mark" width="32" height="32" aria-hidden="true">
+          <span>Sergio Sastre Flórez</span>
+          <span class="brand-role">/ Lead Engineer</span>
+        </a>
+      </div>
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="index.html" class="nav-pill">Home</a>
-        <a href="index.html#services" class="nav-pill">Services</a>
-        <a href="index.html#credibility" class="nav-pill">Achievements</a>
         <a href="speaking.html" class="nav-pill nav-pill--active" aria-current="page">Speaking</a>
         <a href="resume.html" class="nav-pill">Resume</a>
-        <a
-          href="#contact"
+        <button
+          type="button"
           class="btn btn--primary btn--sm"
+          data-contact-modal
+          data-contact-topic="general"
         >
-          Let's Talk
-        </a>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>Get in Touch</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -72,12 +98,18 @@
           </div>
 
           <div class="speaking-header-actions">
-            <a
-              href="#contact"
+            <button
+              type="button"
               class="btn btn--primary btn--sm"
+              data-contact-modal
+              data-contact-topic="workshop"
             >
-              Book a Workshop
-            </a>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Book a Workshop</span>
+            </button>
           </div>
         </div>
 
@@ -164,7 +196,7 @@
 
           <div class="featured-talks-grid" aria-label="All tech talks with video and slide thumbnails">
             <!-- 2026 -->
-            <article class="featured-talk-card featured-talk-card--latest reveal">
+            <article class="featured-talk-card featured-talk-card--latest">
               <div class="featured-talk-header">
                 <span class="featured-talk-year">
                   2026
@@ -184,7 +216,10 @@
                   src="https://files.speakerdeck.com/presentations/9c331479b34b43c38b0afb5137bd88f7/slide_1.jpg?41035550"
                   alt="Presentation slide: Composable Preview Driven Development with AI: TDD-fying your UI painlessly!"
                   class="featured-thumb-img"
+                  width="1280"
+                  height="720"
                   loading="eager"
+                  decoding="async"
                 >
                 <span class="featured-play-btn" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -222,7 +257,7 @@
             </article>
 
             <!-- 2025 -->
-            <article class="featured-talk-card reveal">
+            <article class="featured-talk-card">
               <div class="featured-talk-header">
                 <span class="featured-talk-year">2025</span>
                 <span class="featured-talk-count">3 talks</span>
@@ -239,7 +274,10 @@
                   src="https://files.speakerdeck.com/presentations/6d3bbd80ee3943f898311c25479e76e1/slide_0.jpg?36469599"
                   alt="Title slide: Let's @Preview the Future: Automating Screenshot Testing in Compose Multiplatform"
                   class="featured-thumb-img"
-                  loading="lazy"
+                  width="1280"
+                  height="720"
+                  loading="eager"
+                  decoding="async"
                 >
                 <span class="featured-play-btn" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -277,7 +315,7 @@
             </article>
 
             <!-- 2024 Lisbon + Munich -->
-            <article class="featured-talk-card reveal">
+            <article class="featured-talk-card">
               <div class="featured-talk-header">
                 <span class="featured-talk-year">2024</span>
                 <span class="featured-talk-count">2 talks</span>
@@ -294,7 +332,10 @@
                   src="https://files.speakerdeck.com/presentations/12942b633d434ac5a84a97688f317bab/slide_0.jpg?31647643"
                   alt="Title slide: Composable Preview Driven Development: TDD-fying your UI with ease"
                   class="featured-thumb-img"
-                  loading="lazy"
+                  width="1280"
+                  height="720"
+                  loading="eager"
+                  decoding="async"
                 >
                 <span class="featured-play-btn" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -331,7 +372,7 @@
             </article>
 
             <!-- 2024 Berlin -->
-            <article class="featured-talk-card reveal">
+            <article class="featured-talk-card">
               <div class="featured-talk-header">
                 <span class="featured-talk-year">2024</span>
                 <span class="featured-talk-count">1 talk</span>
@@ -348,7 +389,10 @@
                   src="https://files.speakerdeck.com/presentations/1552a00cb6594d598646d6e0db8108b7/slide_0.jpg?30893904"
                   alt="Title slide: A Sneak Peek at the Screenshot Testing Landscape in 2024"
                   class="featured-thumb-img"
+                  width="1280"
+                  height="720"
                   loading="lazy"
+                  decoding="async"
                 >
                 <span class="featured-play-btn" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -384,7 +428,7 @@
             </article>
 
             <!-- 2023 Lisbon (Slides only) -->
-            <article class="featured-talk-card reveal">
+            <article class="featured-talk-card">
               <div class="featured-talk-header">
                 <span class="featured-talk-year">2023</span>
                 <span class="featured-talk-count">1 talk</span>
@@ -401,7 +445,10 @@
                   src="https://files.speakerdeck.com/presentations/11ee3995969941ce8d261468e2875d45/slide_0.jpg?27239301"
                   alt="Title slide: Screenshot Testing for Android: Which Library is Right for You?"
                   class="featured-thumb-img"
+                  width="1280"
+                  height="720"
                   loading="lazy"
+                  decoding="async"
                 >
                 <span class="featured-play-btn featured-play-btn--slides" aria-hidden="true">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -431,7 +478,7 @@
             </article>
 
             <!-- 2022 Berlin + Lisbon -->
-            <article class="featured-talk-card reveal">
+            <article class="featured-talk-card">
               <div class="featured-talk-header">
                 <span class="featured-talk-year">2022</span>
                 <span class="featured-talk-count">2 talks</span>
@@ -448,7 +495,10 @@
                   src="https://files.speakerdeck.com/presentations/c04939852b114a4598f7140e6aeec9fe/slide_0.jpg?21257633"
                   alt="Title slide: Writing Bulletproof Code with Property-Based Testing"
                   class="featured-thumb-img"
+                  width="1280"
+                  height="720"
                   loading="lazy"
+                  decoding="async"
                 >
                 <span class="featured-play-btn" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -485,7 +535,7 @@
             </article>
 
             <!-- 2021 Berlin + London -->
-            <article class="featured-talk-card reveal">
+            <article class="featured-talk-card">
               <div class="featured-talk-header">
                 <span class="featured-talk-year">2021</span>
                 <span class="featured-talk-count">2 talks</span>
@@ -502,7 +552,10 @@
                   src="https://files.speakerdeck.com/presentations/ee17b2926f2b437faa6058d655ebeae5/slide_0.jpg?19425111"
                   alt="Title slide: An Introduction to Effective Snapshot Testing on Android"
                   class="featured-thumb-img"
+                  width="1280"
+                  height="720"
                   loading="lazy"
+                  decoding="async"
                 >
                 <span class="featured-play-btn" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -555,7 +608,7 @@
             <span class="speaking-group-sub">2 live conference workshops</span>
           </div>
 
-          <article class="workshop-card reveal">
+          <article class="workshop-card">
             <div class="workshop-main">
               <div class="talk-venues">
                 <span class="talk-venue-pill">Droidcon Berlin 2023</span>
@@ -665,7 +718,7 @@
           </div>
 
           <div class="panels-grid">
-            <article class="featured-talk-card reveal">
+            <article class="featured-talk-card">
               <div class="featured-talk-header">
                 <span class="featured-talk-year">2024</span>
                 <span class="featured-talk-count">Panel</span>
@@ -685,6 +738,7 @@
                   width="1280"
                   height="720"
                   loading="lazy"
+                  decoding="async"
                 >
                 <span class="featured-play-btn" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -714,7 +768,7 @@
               </div>
             </article>
 
-            <article class="featured-talk-card reveal">
+            <article class="featured-talk-card">
               <div class="featured-talk-header">
                 <span class="featured-talk-year">2022</span>
                 <span class="featured-talk-count">Panel</span>
@@ -734,6 +788,7 @@
                   width="1280"
                   height="720"
                   loading="lazy"
+                  decoding="async"
                 >
                 <span class="featured-play-btn" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -773,7 +828,7 @@
           </div>
 
           <div class="podcasts-grid">
-            <article class="media-card reveal">
+            <article class="media-card">
               <div class="media-card-top">
                 <span class="media-card-meta">Jun 2025 &middot; Los Androides</span>
                 <span class="flag-badge" title="Spanish" aria-label="Spanish">
@@ -800,7 +855,7 @@
               </div>
             </article>
 
-            <article class="media-card reveal">
+            <article class="media-card">
               <div class="media-card-top">
                 <span class="media-card-meta">Apr 2025 &middot; Kotlin Khronicles</span>
                 <span class="flag-badge" title="English" aria-label="English">
@@ -829,7 +884,7 @@
               </div>
             </article>
 
-            <article class="media-card reveal">
+            <article class="media-card">
               <div class="media-card-top">
                 <span class="media-card-meta">Jan 2025 &middot; Skool Android Community</span>
                 <span class="flag-badge" title="English" aria-label="English">
@@ -866,7 +921,7 @@
               </div>
             </article>
 
-            <article class="media-card reveal">
+            <article class="media-card">
               <div class="media-card-top">
                 <span class="media-card-meta">Sep 2024 &middot; Los Androides</span>
                 <span class="flag-badge" title="Spanish" aria-label="Spanish">
@@ -893,7 +948,7 @@
               </div>
             </article>
 
-            <article class="media-card reveal">
+            <article class="media-card">
               <div class="media-card-top">
                 <span class="media-card-meta">Jul 2024 &middot; Google I/O Connect Special</span>
                 <span class="flag-group flag-group--subs" aria-label="Spanish audio with English subtitles">
@@ -934,7 +989,7 @@
               </div>
             </article>
 
-            <article class="media-card reveal">
+            <article class="media-card">
               <div class="media-card-top">
                 <span class="media-card-meta">May 2024 &middot; Los Androides</span>
                 <span class="flag-badge" title="Spanish" aria-label="Spanish">
@@ -961,7 +1016,7 @@
               </div>
             </article>
 
-            <article class="media-card reveal">
+            <article class="media-card">
               <div class="media-card-top">
                 <span class="media-card-meta">Oct 2023 &middot; Los Androides</span>
                 <span class="flag-badge" title="Spanish" aria-label="Spanish">
@@ -991,7 +1046,7 @@
         </div>
 
         <!-- Compact YouTube Channel Strip -->
-        <aside class="youtube-strip reveal" aria-label="Reflective Android YouTube channel">
+        <aside class="youtube-strip" aria-label="Reflective Android YouTube channel">
           <div class="youtube-strip-copy">
             <span class="speaker-venues-label">Reflective Android &middot; YouTube Channel</span>
             <h2 class="youtube-strip-title">AI-Augmented Coding &amp; Android Craft</h2>
@@ -1036,23 +1091,15 @@
             <button
               type="button"
               class="btn btn--light"
-              data-copy-email="sergio.sastre.florez@gmail.com"
-              title="Copy sergio.sastre.florez@gmail.com"
+              data-contact-modal
+              data-contact-topic="workshop"
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
-              <span data-copy-label>Copy Email</span>
+              <span>Get in Touch</span>
             </button>
-            <a
-              href="https://www.linkedin.com/in/sergio-sastre-florez-75b62754/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--glass"
-            >
-              Message on LinkedIn
-            </a>
           </div>
         </div>
       </div>
@@ -1063,17 +1110,17 @@
     <div class="container footer-inner">
       <div>&copy; <span id="current-year">2026</span> Sergio Sastre Flórez &middot; Munich &middot; ES / EN / DE</div>
       <div class="footer-links">
-        <a href="index.html" class="link-chip link-chip--internal">Home</a>
-        <a href="resume.html" class="link-chip link-chip--internal">Resume</a>
-        <a href="https://www.linkedin.com/in/sergio-sastre-florez-75b62754/" target="_blank" rel="noopener noreferrer" class="link-chip">LinkedIn</a>
-        <a href="https://github.com/sergio-sastre" target="_blank" rel="noopener noreferrer" class="link-chip">GitHub</a>
-        <a href="https://www.youtube.com/@sergio-sastre" target="_blank" rel="noopener noreferrer" class="link-chip">YouTube</a>
-        <a href="https://sergiosastre.hashnode.dev/" target="_blank" rel="noopener noreferrer" class="link-chip">Blog</a>
-        <a href="impressum.html" class="link-chip link-chip--internal">Impressum</a>
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="resume.html" class="footer-link">Resume</a>
+        <a href="https://www.linkedin.com/in/sergio-sastre-florez-75b62754/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <a href="https://github.com/sergio-sastre" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://www.youtube.com/@sergio-sastre" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube</a>
+        <a href="https://sergiosastre.hashnode.dev/" target="_blank" rel="noopener noreferrer" class="footer-link">Blog</a>
+        <a href="impressum.html" class="footer-link">Impressum</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=15" defer></script>
+  <script src="script.js?v=24" defer></script>
 </body>
 </html>

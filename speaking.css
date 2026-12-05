@@ -79,6 +79,7 @@
 
 .speaking-stat-card {
   position: relative;
+  contain: layout style;
   background: var(--pure-white);
   border: 1px solid rgba(19, 80, 56, 0.14);
   border-radius: var(--radius-md);
@@ -308,25 +309,24 @@
 .featured-talk-card {
   display: flex;
   flex-direction: column;
+  contain: layout paint style;
   background: var(--pure-white);
   border: 1px solid rgba(19, 80, 56, 0.15);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow:
-    -12px 24px 44px -26px rgba(19, 80, 56, 0.24),
-    0 4px 12px rgba(11, 51, 34, 0.05);
+    0 10px 24px -16px rgba(19, 80, 56, 0.22),
+    0 2px 6px rgba(11, 51, 34, 0.05);
   transition:
-    transform 240ms var(--ease-out),
-    border-color 200ms ease,
-    box-shadow 240ms var(--ease-out);
+    transform 200ms var(--ease-out),
+    border-color 180ms ease;
 }
 
-.featured-talk-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(22, 138, 89, 0.38);
-  box-shadow:
-    -16px 32px 54px -24px rgba(19, 80, 56, 0.32),
-    0 8px 18px rgba(11, 51, 34, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .featured-talk-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(22, 138, 89, 0.38);
+  }
 }
 
 .featured-talk-card--latest {
@@ -388,6 +388,7 @@
 .featured-thumb-link {
   position: relative;
   display: block;
+  contain: layout paint style;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #0d2b1f;
@@ -415,10 +416,6 @@
   transition: transform 360ms var(--ease-out);
 }
 
-.featured-talk-card:hover .featured-thumb-img {
-  transform: scale(1.045);
-}
-
 .featured-play-btn {
   position: absolute;
   top: 50%;
@@ -434,7 +431,7 @@
   color: var(--pure-white);
   background: rgba(19, 80, 56, 0.88);
   border: 2px solid rgba(255, 255, 255, 0.78);
-  box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.42);
   transition:
     transform 220ms var(--ease-out),
     background-color 200ms ease,
@@ -445,10 +442,16 @@
   padding-left: 0;
 }
 
-.featured-talk-card:hover .featured-play-btn {
-  transform: translate(-50%, -50%) scale(1.1);
-  background: #168a59;
-  border-color: #7ef0b0;
+@media (hover: hover) and (pointer: fine) {
+  .featured-talk-card:hover .featured-thumb-img {
+    transform: scale(1.045);
+  }
+
+  .featured-talk-card:hover .featured-play-btn {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: #168a59;
+    border-color: #7ef0b0;
+  }
 }
 
 .featured-talk-body {
@@ -674,13 +677,14 @@
 .workshop-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  contain: layout paint style;
   background: var(--pure-white);
   border: 1px solid rgba(19, 80, 56, 0.16);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow:
-    -12px 24px 44px -26px rgba(19, 80, 56, 0.24),
-    0 4px 12px rgba(11, 51, 34, 0.05);
+    0 10px 24px -16px rgba(19, 80, 56, 0.22),
+    0 2px 6px rgba(11, 51, 34, 0.05);
 }
 
 @media (min-width: 860px) {
@@ -742,6 +746,7 @@
 }
 
 .media-card {
+  contain: layout style;
   background: var(--pure-white);
   border: 1px solid rgba(19, 80, 56, 0.14);
   border-radius: var(--radius-md);
@@ -749,17 +754,17 @@
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  box-shadow: 0 12px 28px -24px rgba(11, 51, 34, 0.22);
+  box-shadow: 0 10px 24px -18px rgba(11, 51, 34, 0.20);
   transition:
-    transform 200ms var(--ease-out),
-    border-color 200ms ease,
-    box-shadow 200ms var(--ease-out);
+    transform 180ms var(--ease-out),
+    border-color 180ms ease;
 }
 
-.media-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(22, 138, 89, 0.36);
-  box-shadow: 0 16px 32px -22px rgba(11, 51, 34, 0.28);
+@media (hover: hover) and (pointer: fine) {
+  .media-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(22, 138, 89, 0.36);
+  }
 }
 
 .media-card-top {
@@ -864,6 +869,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
+  contain: layout style;
   padding: clamp(1.35rem, 2.8vw, 1.85rem);
   border-radius: var(--radius-lg);
   background: linear-gradient(135deg, #f3faf6 0%, #e5f4ec 100%);

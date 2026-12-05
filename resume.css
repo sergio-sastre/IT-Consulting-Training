@@ -3,17 +3,6 @@
    Inherits design tokens & shared components from styles.css
    ========================================================================== */
 
-/* Active state for header navigation pill */
-.nav-pill--active {
-  background: var(--ink-950);
-  color: var(--pure-white);
-}
-
-.nav-pill--active:hover {
-  background: var(--cobalt-600);
-  color: var(--pure-white);
-}
-
 /* ==========================================================================
    1. Focused Resume Header + Signature Achievements Strip
    ========================================================================== */
@@ -150,17 +139,30 @@
 }
 
 .resume-header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 0.6rem;
   flex-shrink: 0;
 }
 
+.resume-header-actions .btn {
+  width: 100%;
+  white-space: nowrap;
+}
+
+@media (min-width: 500px) and (max-width: 859px) {
+  .resume-header-actions {
+    width: fit-content;
+    max-width: 100%;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+}
+
 @media (min-width: 860px) {
   .resume-header-actions {
-    flex-direction: column;
-    align-items: flex-end;
+    grid-template-columns: max-content;
   }
 }
 
@@ -1025,21 +1027,33 @@
 }
 
 .tshape-axis-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cobalt-700);
 }
 
 .tshape-depth-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #9a5d00;
+}
+
+.tshape-axis-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .tshape-compact-title {
@@ -1433,6 +1447,7 @@
   .viz-bar-val,
   .tshape-compact-title--light,
   .tshape-depth-eyebrow,
+  .tshape-axis-icon,
   .tshape-skill-item {
     color: #111827 !important;
     border-color: #cbd5e1 !important;

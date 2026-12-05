@@ -15,16 +15,111 @@
             obs.unobserve(el);
             window.setTimeout(() => {
               el.classList.remove('reveal', 'is-visible');
-            }, 600);
+            }, 420);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
     );
 
     revealElements.forEach((el) => observer.observe(el));
   } else {
     revealElements.forEach((el) => el.classList.remove('reveal'));
+  }
+
+  // 1b. Mobile Navigation Drawer & Sticky Header Scroll Shadow (All Pages)
+  const siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    let headerScrolled = false;
+    const syncHeaderShadow = () => {
+      const next = window.scrollY > 12;
+      if (next !== headerScrolled) {
+        headerScrolled = next;
+        siteHeader.classList.toggle('is-scrolled', next);
+      }
+    };
+    syncHeaderShadow();
+    window.addEventListener('scroll', syncHeaderShadow, { passive: true });
+  }
+
+  const navMenuToggle = document.querySelector('.nav-menu-toggle');
+  const desktopNavLinks = document.querySelectorAll('.header-nav .nav-pill');
+
+  if (siteHeader && navMenuToggle && desktopNavLinks.length > 0) {
+    const mobilePanel = document.createElement('nav');
+    mobilePanel.className = 'mobile-nav-panel';
+    mobilePanel.id = 'mobile-nav-panel';
+    mobilePanel.setAttribute('aria-label', 'Mobile navigation');
+    mobilePanel.hidden = true;
+
+    const panelContainer = document.createElement('div');
+    panelContainer.className = 'container';
+
+    const panelList = document.createElement('div');
+    panelList.className = 'mobile-nav-list';
+
+    desktopNavLinks.forEach((pill) => {
+      const link = document.createElement('a');
+      link.className = 'mobile-nav-link';
+      link.href = pill.getAttribute('href') || '#';
+      link.textContent = pill.textContent.trim();
+
+      if (pill.getAttribute('aria-current') === 'page' || pill.classList.contains('nav-pill--active')) {
+        link.classList.add('is-active');
+        link.setAttribute('aria-current', 'page');
+      }
+
+      link.addEventListener('click', () => {
+        setMenuOpen(false);
+      });
+
+      panelList.appendChild(link);
+    });
+
+    panelContainer.appendChild(panelList);
+    mobilePanel.appendChild(panelContainer);
+    siteHeader.appendChild(mobilePanel);
+
+    function setMenuOpen(open) {
+      mobilePanel.hidden = !open;
+      navMenuToggle.setAttribute('aria-expanded', String(open));
+      navMenuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+
+    navMenuToggle.addEventListener('click', () => {
+      setMenuOpen(mobilePanel.hidden);
+    });
+
+    document.querySelectorAll('[data-contact-modal]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        if (!mobilePanel.hidden) setMenuOpen(false);
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!mobilePanel.hidden && !siteHeader.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobilePanel.hidden) {
+        setMenuOpen(false);
+        navMenuToggle.focus();
+      }
+    });
+
+    const desktopMedia = window.matchMedia('(min-width: 760px)');
+    const handleDesktopChange = (event) => {
+      if (event.matches && !mobilePanel.hidden) {
+        setMenuOpen(false);
+      }
+    };
+    if (typeof desktopMedia.addEventListener === 'function') {
+      desktopMedia.addEventListener('change', handleDesktopChange);
+    } else if (typeof desktopMedia.addListener === 'function') {
+      desktopMedia.addListener(handleDesktopChange);
+    }
   }
 
   // 2. Silky-Smooth 3D Tilt on the Floating Profile Card (rAF lerp)
@@ -184,51 +279,296 @@
     });
   }
 
-  const copyEmailBtn = document.getElementById('copy-email-btn');
-  const copyEmailStatus = document.getElementById('copy-email-status');
-  if (copyEmailBtn && copyEmailStatus) {
-    let resetTimer = null;
-    copyEmailBtn.addEventListener('click', async () => {
-      const email = copyEmailBtn.getAttribute('data-email') || '';
-      if (!email) return;
-      try {
-        await navigator.clipboard.writeText(email);
-        copyEmailBtn.classList.add('is-copied');
-        copyEmailStatus.textContent = 'Copied!';
-        if (resetTimer) window.clearTimeout(resetTimer);
-        resetTimer = window.setTimeout(() => {
-          copyEmailBtn.classList.remove('is-copied');
-          copyEmailStatus.textContent = 'Copy';
-        }, 2200);
-      } catch (_err) {
-        window.location.href = `mailto:${email}`;
+  // 5b. Contact Email Chooser Modal (All Pages)
+  const contactTriggers = document.querySelectorAll('[data-contact-modal]');
+  if (contactTriggers.length > 0) {
+    const getContactEmail = () => ['sergio.sastre.florez', 'gmail.com'].join('@');
+
+    const CONTACT_TOPICS = {
+      project: {
+        eyebrow: 'Architecture & Feature Delivery',
+        title: 'Discuss a project',
+        subject: 'Project Inquiry — Architecture & Feature Delivery',
+        body:
+          "Hi Sergio,\n\nWe'd like to discuss an Android architecture / feature delivery project.\n\n- Team / Company:\n- Timeline:\n- Brief context:\n"
+      },
+      audit: {
+        eyebrow: 'Testing & CI/CD Audit',
+        title: 'Request an audit',
+        subject: 'Audit Inquiry — Testing & CI/CD Audit',
+        body:
+          "Hi Sergio,\n\nWe're interested in a Testing & CI/CD audit for our Android team.\n\n- Team / Company:\n- Main pain points:\n- Target timeframe:\n"
+      },
+      workshop: {
+        eyebrow: 'Verification-Driven AI Workshops',
+        title: 'Book a workshop',
+        subject: 'Workshop Inquiry — Verification-Driven AI Workshops',
+        body:
+          "Hi Sergio,\n\nWe'd like to inquire about a Verification-Driven AI workshop for our team.\n\n- Team / Company & size:\n- Preferred format (Remote / Munich / On-site):\n- Topics or goals:\n"
+      },
+      general: {
+        eyebrow: 'Get in Touch',
+        title: 'Choose how to reach out',
+        subject: 'Consulting & Training Inquiry',
+        body:
+          "Hi Sergio,\n\nI'd love to discuss how we might work together.\n\n- Team / Company:\n- Topic (Project / Audit / Workshop):\n- Brief context:\n"
       }
-    });
-  }
+    };
 
-  // 5b. Generic One-Click Copy Email CTA Buttons (All Pages)
-  const copyCtaButtons = document.querySelectorAll('[data-copy-email]');
-  if (copyCtaButtons.length > 0) {
-    copyCtaButtons.forEach((btn) => {
-      const labelEl = btn.querySelector('[data-copy-label]') || btn;
-      const defaultLabel = labelEl.textContent.trim();
-      let resetTimer = null;
+    let modalEl = null;
+    let eyebrowEl = null;
+    let titleEl = null;
+    let copyOptionEl = null;
+    let copyLabelEl = null;
+    let copyBadgeEl = null;
+    let copyResetTimer = null;
+    let currentTopic = CONTACT_TOPICS.general;
 
-      btn.addEventListener('click', async () => {
-        const email = btn.getAttribute('data-copy-email') || '';
-        if (!email) return;
+    const DEFAULT_COPY_LABEL = 'Copy email address';
+    const DEFAULT_COPY_BADGE = 'Copy';
+
+    function resetCopyState() {
+      if (copyResetTimer) {
+        window.clearTimeout(copyResetTimer);
+        copyResetTimer = null;
+      }
+      if (copyOptionEl) {
+        copyOptionEl.classList.remove('is-copied', 'is-copy-error');
+      }
+      if (copyLabelEl) copyLabelEl.textContent = DEFAULT_COPY_LABEL;
+      if (copyBadgeEl) copyBadgeEl.textContent = DEFAULT_COPY_BADGE;
+    }
+
+    function closeContactModal() {
+      if (!modalEl) return;
+      if (typeof modalEl.close === 'function' && modalEl.open) {
+        modalEl.close();
+      } else {
+        modalEl.removeAttribute('open');
+        document.body.style.overflow = '';
+        resetCopyState();
+      }
+    }
+
+    async function copyEmailToClipboard(email) {
+      if (navigator.clipboard && window.isSecureContext) {
         try {
           await navigator.clipboard.writeText(email);
-          btn.classList.add('is-copied');
-          labelEl.textContent = 'Email Copied!';
-          if (resetTimer) window.clearTimeout(resetTimer);
-          resetTimer = window.setTimeout(() => {
-            btn.classList.remove('is-copied');
-            labelEl.textContent = defaultLabel;
-          }, 2200);
+          return true;
         } catch (_err) {
-          window.location.href = `mailto:${email}`;
+          // Fall back to execCommand below
         }
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      textarea.style.opacity = '0';
+      const host = modalEl || document.body;
+      host.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, email.length);
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (_err) {
+        copied = false;
+      }
+      textarea.remove();
+      if (copyOptionEl) copyOptionEl.focus();
+      return copied;
+    }
+
+    function ensureContactModal() {
+      if (modalEl) return modalEl;
+
+      const dialog = document.createElement('dialog');
+      dialog.className = 'contact-modal';
+      dialog.id = 'contact-modal';
+      dialog.setAttribute('tabindex', '-1');
+      dialog.setAttribute('aria-labelledby', 'contact-modal-title');
+      dialog.setAttribute('aria-describedby', 'contact-modal-desc');
+
+      dialog.innerHTML = `
+        <div class="contact-modal-inner">
+          <div class="contact-modal-header">
+            <div>
+              <span class="contact-modal-eyebrow" id="contact-modal-eyebrow">Get in Touch</span>
+              <h2 class="contact-modal-title" id="contact-modal-title">Choose how to reach out</h2>
+              <p class="contact-modal-desc" id="contact-modal-desc">
+                A subject line and starter note will be pre-filled for you.
+              </p>
+            </div>
+            <button type="button" class="contact-modal-close" aria-label="Close dialog">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="contact-modal-body">
+            <div class="contact-option-grid">
+              <button type="button" class="contact-option contact-option--card" data-contact-action="gmail">
+                <span class="contact-option-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <span class="contact-option-copy">
+                  <span class="contact-option-title">Gmail</span>
+                  <span class="contact-option-sub">Pre-filled web draft</span>
+                </span>
+                <span class="contact-option-arrow" aria-hidden="true">&#8599;</span>
+              </button>
+
+              <button type="button" class="contact-option contact-option--card" data-contact-action="outlook">
+                <span class="contact-option-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z" />
+                    <path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10" />
+                  </svg>
+                </span>
+                <span class="contact-option-copy">
+                  <span class="contact-option-title">Outlook Web</span>
+                  <span class="contact-option-sub">Microsoft 365 draft</span>
+                </span>
+                <span class="contact-option-arrow" aria-hidden="true">&#8599;</span>
+              </button>
+            </div>
+
+            <button type="button" class="contact-option contact-option--wide" data-contact-action="mailto">
+              <span class="contact-option-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg>
+              </span>
+              <span class="contact-option-copy">
+                <span class="contact-option-title">Default Mail App</span>
+                <span class="contact-option-sub">Apple Mail, Outlook desktop, or Thunderbird</span>
+              </span>
+              <span class="contact-option-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="contact-modal-footer">
+            <button type="button" class="contact-copy-bar" data-contact-action="copy">
+              <span class="contact-copy-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+              </span>
+              <span class="contact-copy-label" aria-live="polite">${DEFAULT_COPY_LABEL}</span>
+              <span class="contact-copy-badge">${DEFAULT_COPY_BADGE}</span>
+            </button>
+            <p class="contact-modal-note">Replies typically within 1 business day &middot; EN / DE / ES</p>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(dialog);
+      modalEl = dialog;
+      eyebrowEl = dialog.querySelector('#contact-modal-eyebrow');
+      titleEl = dialog.querySelector('#contact-modal-title');
+      copyOptionEl = dialog.querySelector('[data-contact-action="copy"]');
+      copyLabelEl = copyOptionEl.querySelector('.contact-copy-label');
+      copyBadgeEl = copyOptionEl.querySelector('.contact-copy-badge');
+
+      dialog.querySelector('.contact-modal-close').addEventListener('click', closeContactModal);
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+          closeContactModal();
+        }
+      });
+
+      dialog.addEventListener('close', () => {
+        document.body.style.overflow = '';
+        resetCopyState();
+      });
+
+      dialog.querySelectorAll('[data-contact-action]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const action = btn.getAttribute('data-contact-action');
+          const email = getContactEmail();
+          const subject = encodeURIComponent(currentTopic.subject);
+          const body = encodeURIComponent(currentTopic.body);
+          const to = encodeURIComponent(email);
+
+          if (action === 'gmail') {
+            window.open(
+              `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`,
+              '_blank',
+              'noopener,noreferrer'
+            );
+            closeContactModal();
+            return;
+          }
+
+          if (action === 'outlook') {
+            window.open(
+              `https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${subject}&body=${body}`,
+              '_blank',
+              'noopener,noreferrer'
+            );
+            closeContactModal();
+            return;
+          }
+
+          if (action === 'mailto') {
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+            closeContactModal();
+            return;
+          }
+
+          if (action === 'copy') {
+            const ok = await copyEmailToClipboard(email);
+            if (copyResetTimer) window.clearTimeout(copyResetTimer);
+            if (ok) {
+              copyOptionEl.classList.remove('is-copy-error');
+              copyOptionEl.classList.add('is-copied');
+              copyLabelEl.textContent = 'Email copied to clipboard';
+              copyBadgeEl.textContent = 'Copied ✓';
+            } else {
+              copyOptionEl.classList.remove('is-copied');
+              copyOptionEl.classList.add('is-copy-error');
+              copyLabelEl.textContent = 'Copy blocked — use an email option above';
+              copyBadgeEl.textContent = 'Blocked';
+            }
+            copyResetTimer = window.setTimeout(resetCopyState, 2400);
+          }
+        });
+      });
+
+      return dialog;
+    }
+
+    contactTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        const topicKey = trigger.getAttribute('data-contact-topic') || 'general';
+        currentTopic = CONTACT_TOPICS[topicKey] || CONTACT_TOPICS.general;
+
+        const dialog = ensureContactModal();
+        eyebrowEl.textContent = currentTopic.eyebrow;
+        titleEl.textContent = currentTopic.title;
+        resetCopyState();
+
+        document.body.style.overflow = 'hidden';
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+        dialog.focus({ preventScroll: true });
       });
     });
   }
@@ -368,6 +708,11 @@
           const groupKey = group.getAttribute('data-speaking-group');
           const show = selected === 'all' || groupKey === selected;
           group.hidden = !show;
+          if (show) {
+            group.querySelectorAll('.reveal').forEach((el) => {
+              el.classList.remove('reveal', 'is-visible');
+            });
+          }
         });
       });
     });
