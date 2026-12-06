@@ -17,6 +17,10 @@
   border-bottom: 1px solid var(--rule);
 }
 
+.print-identity {
+  display: none;
+}
+
 .resume-header-bar {
   display: flex;
   flex-direction: column;
@@ -953,6 +957,10 @@
   margin-top: auto;
 }
 
+.minor-card .exp-summary {
+  padding-inline: 0;
+}
+
 /* ==========================================================================
    3. Compact T-Shaped Technical Expertise Card
    ========================================================================== */
@@ -1339,20 +1347,33 @@
    ========================================================================== */
 @media print {
   @page {
-    margin: 14mm;
+    size: A4;
+    margin: 10mm 11mm;
+  }
+
+  html {
+    font-size: 12px !important;
   }
 
   body {
     background: #ffffff !important;
     color: #111827 !important;
-    font-size: 9.5pt;
-    line-height: 1.45;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-inline: 0 !important;
   }
 
   .site-header,
   .skip-link,
   .resume-header-actions,
-  .experience-toolbar,
+  .career-ribbon-card,
   .cta-section,
   .site-footer {
     display: none !important;
@@ -1363,69 +1384,87 @@
     transform: none !important;
   }
 
+  .print-identity {
+    display: flex !important;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 2px solid #168a59;
+  }
+
+  .print-identity-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .print-identity-name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0b3322;
+    letter-spacing: -0.02em;
+  }
+
+  .print-identity-role {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #0f6b44;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .print-identity-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.08rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #374151;
+  }
+
   .resume-hero,
   .experience-section,
   .tshape-section,
   .recognition-section {
     background: #ffffff !important;
-    padding-block: 0.85rem !important;
+    padding-block: 0.7rem !important;
+    border-top: 0 !important;
     border-bottom: 1px solid #d1d5db !important;
   }
 
-  .recognition-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 0.65rem !important;
-  }
-
-  .recognition-card {
-    display: flex !important;
-    grid-row: auto !important;
-    background: #ffffff !important;
-    border-color: #d1d5db !important;
-    box-shadow: none !important;
-    padding: 0 0 0.75rem !important;
-    gap: 0.55rem !important;
+  .recognition-section {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
     break-inside: avoid;
   }
 
-  .recognition-card-head {
-    background: #f8fafc !important;
-    border-bottom: 1px solid #d1d5db !important;
-    padding: 0.65rem 0.85rem !important;
-    gap: 0.35rem !important;
+  .resume-header-bar {
+    margin-bottom: 0.9rem !important;
+    gap: 0.6rem !important;
   }
 
-  .recognition-eyebrow,
-  .recognition-title,
-  .recognition-desc,
-  .recognition-kpi-val,
-  .recognition-kpi-label {
-    color: #111827 !important;
+  .resume-header-copy {
+    max-width: none !important;
   }
 
-  .recognition-eyebrow {
-    text-align: left !important;
+  .resume-headline {
+    font-size: 1.75rem !important;
+    margin-bottom: 0.35rem !important;
   }
 
-  .recognition-eyebrow::before,
-  .recognition-icon,
-  .recognition-footer {
-    display: none !important;
-  }
-
-  .recognition-kpis,
-  .recognition-desc {
-    padding-inline: 0.85rem !important;
-  }
-
-  .recognition-kpi {
-    background: #f8fafc !important;
-    border-color: #d1d5db !important;
-    box-shadow: none !important;
-    padding: 0.35rem 0.5rem !important;
+  .resume-lead {
+    font-size: 0.92rem !important;
+    line-height: 1.48 !important;
   }
 
   .resume-meta-strip {
+    margin-top: 0.55rem !important;
+    padding-top: 0.5rem !important;
+    gap: 0.5rem 0.9rem !important;
     border-top-color: #d1d5db !important;
     color: #111827 !important;
   }
@@ -1444,63 +1483,380 @@
     border-color: #d1d5db !important;
   }
 
-  .tshape-compact-col--depth {
-    background: #f8fafc !important;
-    color: #111827 !important;
+  .section-header,
+  .experience-toolbar,
+  .minor-heading {
+    margin-bottom: 0.65rem !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .section-title {
+    font-size: 1.35rem !important;
+  }
+
+  /* 2x2 Compact Impact Grid with crisp charts */
+  .impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
   }
 
   .impact-card {
     display: flex !important;
     grid-row: auto !important;
-  }
-
-  .impact-card,
-  .exp-card,
-  .exp-card > .exp-tags {
+    gap: 0.25rem !important;
     background: #ffffff !important;
     color: #111827 !important;
-    border-color: #d1d5db !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
     box-shadow: none !important;
+    break-inside: avoid;
   }
 
-  .impact-eyebrow,
-  .impact-number,
-  .impact-number-sub,
-  .impact-label,
-  .impact-desc,
-  .viz-caption,
-  .viz-bar-label,
-  .viz-bar-val,
-  .tshape-compact-title--light,
-  .tshape-depth-eyebrow,
-  .tshape-axis-icon,
-  .tshape-skill-item {
-    color: #111827 !important;
-    border-color: #cbd5e1 !important;
-    background: transparent !important;
+  .impact-eyebrow {
+    padding: 0.65rem 0.85rem 0 !important;
+    color: #0f6b44 !important;
+  }
+
+  .impact-number {
+    padding-inline: 0.85rem !important;
+    font-size: 1.65rem !important;
+    color: #0b3322 !important;
+  }
+
+  .impact-number-sub {
+    color: #374151 !important;
+  }
+
+  .impact-label {
+    padding-inline: 0.85rem !important;
+    min-height: 0 !important;
+    font-size: 0.92rem !important;
+    color: #0b3322 !important;
+  }
+
+  .impact-desc {
+    padding: 0 0.85rem 0.55rem !important;
+    font-size: 0.82rem !important;
+    line-height: 1.42 !important;
+    color: #374151 !important;
   }
 
   .impact-viz {
-    background: #f8fafc !important;
-    border-top-color: #e2e8f0 !important;
+    padding: 0.5rem 0.85rem 0.6rem !important;
+    background: #f3faf6 !important;
+    border-top: 1px solid #d7ede2 !important;
   }
 
-  .exp-entry,
-  .impact-card,
-  .minor-card,
-  .tshape-compact-card {
-    break-inside: avoid;
+  .viz-caption,
+  .viz-bar-label,
+  .viz-bar-val {
+    color: #374151 !important;
+  }
+
+  .viz-bar-label--strong,
+  .viz-bar-val--accent,
+  .viz-caption-accent {
+    color: #0f6b44 !important;
+  }
+
+  .viz-caption-amber {
+    color: #b45309 !important;
+  }
+
+  .viz-bar-track {
+    background: #dceae2 !important;
+  }
+
+  .viz-bar-fill--muted {
+    background: #94a3b8 !important;
+  }
+
+  .viz-bar-fill--accent {
+    background: #168a59 !important;
+  }
+
+  .viz-tick {
+    background: #6ee7b7 !important;
+    opacity: 1 !important;
+  }
+
+  .viz-tick--hotfix {
+    background: #f59e0b !important;
     box-shadow: none !important;
   }
 
-  .exp-entry[hidden],
-  .minor-card[hidden],
-  .minor-projects-wrap[hidden] {
-    display: grid !important;
+  .viz-arcs-svg path:nth-child(1) {
+    stroke: rgba(22, 138, 89, 0.28) !important;
+  }
+
+  .viz-arcs-svg path:nth-child(2) {
+    stroke: rgba(22, 138, 89, 0.58) !important;
+  }
+
+  .viz-arcs-svg path:nth-child(3) {
+    stroke: #168a59 !important;
+  }
+
+  .viz-arcs-svg circle {
+    fill: #0b3322 !important;
+  }
+
+  /* Full-width Experience Cards with top meta strip & single-row logos */
+  .timeline {
+    gap: 0.75rem !important;
   }
 
   .timeline::before,
   .exp-rail::after {
     display: none !important;
+  }
+
+  .exp-entry {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.25rem !important;
+    width: 100% !important;
+    break-inside: avoid;
+  }
+
+  .exp-rail {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding-top: 0 !important;
+    gap: 0.35rem 0.65rem !important;
+  }
+
+  .exp-card {
+    width: 100% !important;
+    gap: 0.5rem !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+  }
+
+  .exp-header {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.75rem !important;
+    padding: 0.6rem 0.9rem !important;
+  }
+
+  .exp-logo-slot {
+    flex-shrink: 0 !important;
+  }
+
+  .exp-logo {
+    max-height: 22px !important;
+    max-width: 92px !important;
+  }
+
+  .exp-milestones {
+    padding-inline: 0.9rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .exp-milestones--dual {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .exp-milestone-box {
+    padding: 0.45rem 0.7rem !important;
+    background: #f3faf6 !important;
+    border-color: #d7ede2 !important;
+    border-radius: 8px !important;
+  }
+
+  .exp-summary {
+    padding-inline: 0.9rem !important;
+    font-size: 0.88rem !important;
+    line-height: 1.44 !important;
+    color: #1f2937 !important;
+  }
+
+  .exp-highlights {
+    padding: 0 0.9rem !important;
+    gap: 0.3rem !important;
+  }
+
+  .exp-highlights li {
+    font-size: 0.86rem !important;
+    line-height: 1.42 !important;
+    padding-left: 1.05rem !important;
+    color: #1f2937 !important;
+  }
+
+  .exp-highlights li::before {
+    width: 5px !important;
+    height: 5px !important;
+    top: 0.45rem !important;
+    box-shadow: none !important;
+  }
+
+  .exp-callout {
+    margin-inline: 0.9rem !important;
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.82rem !important;
+    background: #f3faf6 !important;
+    border-color: #d7ede2 !important;
+  }
+
+  .exp-card > .exp-tags {
+    padding: 0.42rem 0.9rem 0.5rem !important;
+    background: #f8fafc !important;
+    border-top: 1px solid #e2e8f0 !important;
+  }
+
+  .service-tag {
+    font-size: 0.68rem !important;
+    padding: 0.16rem 0.45rem !important;
+  }
+
+  /* Side-by-side Additional Projects */
+  .minor-projects-wrap {
+    margin-top: 0.8rem !important;
+    padding-top: 0.65rem !important;
+    break-inside: avoid;
+  }
+
+  .minor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+  }
+
+  .minor-card {
+    padding: 0.65rem 0.85rem !important;
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .minor-card .exp-summary {
+    padding-inline: 0 !important;
+  }
+
+  /* 2-col T-Shaped Skills */
+  .tshape-section {
+    break-inside: avoid;
+  }
+
+  .tshape-compact-card {
+    grid-template-columns: 1.15fr 0.85fr !important;
+    border-color: #cbd5e1 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .tshape-compact-col {
+    padding: 0.8rem 0.95rem !important;
+    gap: 0.45rem !important;
+  }
+
+  .tshape-compact-col--depth {
+    background: #f3faf6 !important;
+    color: #111827 !important;
+    border-top: none !important;
+    border-left: 1px solid #cbd5e1 !important;
+  }
+
+  .tshape-depth-eyebrow,
+  .tshape-axis-icon {
+    color: #0f6b44 !important;
+  }
+
+  .tshape-compact-title--light {
+    color: #0b3322 !important;
+  }
+
+  .tshape-skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.35rem !important;
+  }
+
+  .tshape-skill-item {
+    padding: 0.35rem 0.55rem !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #111827 !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* 3-col Recognition Cards */
+  .recognition-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+  }
+
+  .recognition-card {
+    display: flex !important;
+    grid-row: auto !important;
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    padding: 0 0 0.6rem !important;
+    gap: 0.45rem !important;
+    break-inside: avoid;
+  }
+
+  .recognition-card-head {
+    background: #f3faf6 !important;
+    border-bottom: 1px solid #d7ede2 !important;
+    padding: 0.5rem 0.75rem !important;
+    gap: 0.25rem !important;
+  }
+
+  .recognition-eyebrow {
+    color: #0f6b44 !important;
+    text-align: left !important;
+  }
+
+  .recognition-title,
+  .recognition-desc,
+  .recognition-kpi-val {
+    color: #111827 !important;
+  }
+
+  .recognition-kpi-label {
+    color: #374151 !important;
+  }
+
+  .recognition-eyebrow::before,
+  .recognition-icon,
+  .recognition-footer {
+    display: none !important;
+  }
+
+  .recognition-kpis,
+  .recognition-desc {
+    padding-inline: 0.75rem !important;
+  }
+
+  .recognition-kpi {
+    background: #f8fafc !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+    padding: 0.32rem 0.48rem !important;
+  }
+
+  .exp-entry[hidden] {
+    display: grid !important;
+  }
+
+  .minor-card[hidden] {
+    display: flex !important;
+  }
+
+  .minor-projects-wrap[hidden] {
+    display: block !important;
   }
 }

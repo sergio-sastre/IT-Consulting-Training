@@ -272,6 +272,13 @@
   }
 
   // 5. Print / Save PDF & One-Click Email Copy (Resume Page)
+  const getContactEmail = () => ['sergio.sastre.florez', 'gmail.com'].join('@');
+
+  const printEmailEl = document.getElementById('print-contact-email');
+  if (printEmailEl) {
+    printEmailEl.textContent = getContactEmail();
+  }
+
   const printBtn = document.getElementById('print-resume-btn');
   if (printBtn) {
     printBtn.addEventListener('click', () => {
@@ -282,7 +289,6 @@
   // 5b. Contact Email Chooser Modal (All Pages)
   const contactTriggers = document.querySelectorAll('[data-contact-modal]');
   if (contactTriggers.length > 0) {
-    const getContactEmail = () => ['sergio.sastre.florez', 'gmail.com'].join('@');
 
     const CONTACT_TOPICS = {
       project: {
