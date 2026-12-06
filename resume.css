@@ -12,7 +12,7 @@
   padding-block: clamp(2.5rem, 5vw, 3.75rem);
   background:
     radial-gradient(circle 680px at 88% 8%, rgba(61, 220, 132, 0.14), transparent 68%),
-    radial-gradient(circle 520px at 8% 85%, rgba(245, 158, 11, 0.08), transparent 68%),
+    radial-gradient(circle 520px at 8% 85%, rgba(22, 138, 89, 0.09), transparent 68%),
     var(--off-white);
   border-bottom: 1px solid var(--rule);
 }
@@ -594,17 +594,17 @@
   line-height: 1.35;
 }
 
-/* Right Card — Pure-White Identity Header + Accent Spine + Docked Tags Chamber */
+/* Right Card — Pure-White Identity Header + Docked Tags Chamber */
 .exp-card {
   position: relative;
   overflow: hidden;
   background: var(--pure-white);
-  border: 1px solid rgba(19, 80, 56, 0.14);
+  border: 1px solid rgba(19, 80, 56, 0.16);
   border-radius: var(--radius-lg);
   padding: 0;
   box-shadow:
-    -12px 24px 48px -24px rgba(19, 80, 56, 0.24),
-    0 4px 12px rgba(11, 51, 34, 0.05);
+    0 16px 34px -20px rgba(11, 51, 34, 0.30),
+    0 4px 12px rgba(11, 51, 34, 0.06);
   display: flex;
   flex-direction: column;
   gap: 0.95rem;
@@ -614,34 +614,19 @@
     box-shadow 240ms var(--ease-out);
 }
 
-.exp-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4px;
-  background: linear-gradient(180deg, #1d7250 0%, #3ddc84 100%);
-  pointer-events: none;
-}
-
 .exp-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(22, 138, 89, 0.38);
+  border-color: rgba(22, 138, 89, 0.40);
   box-shadow:
-    -16px 32px 56px -22px rgba(19, 80, 56, 0.30),
-    0 8px 18px rgba(11, 51, 34, 0.07);
+    0 22px 42px -18px rgba(11, 51, 34, 0.38),
+    0 8px 18px rgba(11, 51, 34, 0.08);
 }
 
 .exp-entry--current .exp-card {
-  border-color: rgba(22, 138, 89, 0.34);
+  border-color: rgba(22, 138, 89, 0.36);
   box-shadow:
-    -14px 28px 54px -22px rgba(19, 80, 56, 0.30),
-    0 6px 16px rgba(11, 51, 34, 0.06);
-}
-
-.exp-entry--current .exp-card::before {
-  background: linear-gradient(180deg, #f59e0b 0%, #fb923c 36%, #3ddc84 100%);
+    0 18px 38px -18px rgba(11, 51, 34, 0.34),
+    0 6px 14px rgba(11, 51, 34, 0.07);
 }
 
 .exp-header {
@@ -767,21 +752,10 @@
   background: linear-gradient(135deg, #eef8f2 0%, #f7fcfa 100%);
   border: 1px solid rgba(19, 80, 56, 0.12);
   border-radius: 14px;
-  padding: 0.72rem 0.92rem 0.72rem 1.05rem;
+  padding: 0.75rem 0.95rem;
   display: flex;
   flex-direction: column;
   gap: 0.12rem;
-}
-
-.exp-milestone-box::before {
-  content: "";
-  position: absolute;
-  left: 0.42rem;
-  top: 0.72rem;
-  bottom: 0.72rem;
-  width: 3px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #1d7250 0%, #3ddc84 100%);
 }
 
 .exp-milestone-eyebrow {
@@ -992,8 +966,23 @@
   grid-template-columns: minmax(0, 1fr);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--rule);
-  box-shadow: 0 20px 44px -32px rgba(11, 51, 34, 0.24);
+  border: 1px solid rgba(19, 80, 56, 0.22);
+  transform: translate3d(0, 0, 0);
+  box-shadow:
+    0 16px 34px -20px rgba(11, 51, 34, 0.30),
+    0 4px 12px rgba(11, 51, 34, 0.06);
+  transition:
+    transform 240ms var(--ease-out),
+    border-color 220ms ease,
+    box-shadow 240ms var(--ease-out);
+}
+
+.tshape-compact-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(22, 138, 89, 0.40);
+  box-shadow:
+    0 22px 42px -18px rgba(11, 51, 34, 0.38),
+    0 8px 18px rgba(11, 51, 34, 0.08);
 }
 
 @media (min-width: 860px) {
@@ -1012,26 +1001,15 @@
 
 .tshape-compact-col--depth {
   position: relative;
-  background: linear-gradient(180deg, #fffcf2 0%, #fbf3dc 100%);
+  background: linear-gradient(180deg, #c6e5d5 0%, #d5ede0 100%);
   color: var(--ink-950);
-  border-top: 1px solid rgba(212, 150, 17, 0.20);
-}
-
-.tshape-compact-col--depth::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 4.5px;
-  background: linear-gradient(180deg, #d97706 0%, #fbbf24 100%);
-  pointer-events: none;
+  border-top: 1px solid rgba(19, 80, 56, 0.16);
 }
 
 @media (min-width: 860px) {
   .tshape-compact-col--depth {
     border-top: none;
-    border-left: 1px solid rgba(212, 150, 17, 0.20);
+    border-left: 1px solid rgba(19, 80, 56, 0.16);
   }
 }
 
@@ -1056,7 +1034,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #9a5d00;
+  color: var(--cobalt-700);
 }
 
 .tshape-axis-icon {
@@ -1075,7 +1053,7 @@
 }
 
 .tshape-compact-title--light {
-  color: #7c4a00;
+  color: var(--ink-950);
 }
 
 .tshape-chip-wrap {
@@ -1104,7 +1082,8 @@
   gap: 0.5rem;
   padding: 0.52rem 0.75rem;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(19, 80, 56, 0.12);
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--ink-950);
@@ -1114,7 +1093,7 @@
   width: 7px;
   height: 7px;
   border-radius: 2px;
-  background: #d97706;
+  background: var(--cobalt-600);
   flex-shrink: 0;
 }
 
@@ -1140,105 +1119,120 @@
 }
 
 .recognition-card {
+  --card-pad: clamp(1.3rem, 2.4vw, 1.65rem);
   position: relative;
-  background: linear-gradient(180deg, var(--pure-white) 0%, #f5fbf7 100%);
-  border: 1px solid rgba(19, 80, 56, 0.15);
-  border-radius: var(--radius-md);
-  padding: 1.35rem 1.45rem;
+  min-width: 0;
+  contain: style;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: var(--pure-white);
+  border: 1px solid rgba(19, 80, 56, 0.16);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.72rem;
-  box-shadow: 0 14px 32px -26px rgba(11, 51, 34, 0.24);
+  gap: 0.9rem;
+  box-shadow:
+    0 16px 34px -20px rgba(11, 51, 34, 0.30),
+    0 4px 12px rgba(11, 51, 34, 0.06);
   transition:
-    transform 220ms var(--ease-out),
-    border-color 200ms ease,
-    box-shadow 220ms var(--ease-out);
-}
-
-.recognition-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 1.45rem;
-  right: 1.45rem;
-  height: 3px;
-  border-radius: 0 0 999px 999px;
-  background: linear-gradient(90deg, #1d7250 0%, #3ddc84 100%);
-}
-
-.recognition-card--oss::before {
-  background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
-}
-
-.recognition-card--speaking::before {
-  background: linear-gradient(90deg, #0b3322 0%, #168a59 100%);
+    transform 240ms var(--ease-out),
+    border-color 220ms ease,
+    box-shadow 240ms var(--ease-out);
 }
 
 .recognition-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(22, 138, 89, 0.36);
-  box-shadow: 0 18px 36px -24px rgba(11, 51, 34, 0.30);
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(22, 138, 89, 0.40);
+  box-shadow:
+    0 22px 42px -18px rgba(11, 51, 34, 0.38),
+    0 8px 18px rgba(11, 51, 34, 0.08);
 }
 
-.recognition-card--oss:hover {
-  border-color: rgba(217, 119, 6, 0.42);
+.recognition-card-head {
+  padding: clamp(1.2rem, 2.2vw, 1.45rem) var(--card-pad) 1.15rem;
+  background:
+    radial-gradient(circle 190px at 92% 8%, rgba(61, 220, 132, 0.14), transparent 72%),
+    linear-gradient(155deg, #16593e 0%, #0d3b28 100%);
+  border-bottom: 1px solid rgba(11, 51, 34, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
 }
 
 .recognition-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.65rem;
 }
 
 .recognition-icon {
   display: inline-grid;
   place-items: center;
-  width: 2.15rem;
-  height: 2.15rem;
-  border-radius: 10px;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
   flex-shrink: 0;
-  background: rgba(22, 138, 89, 0.10);
-  color: var(--cobalt-700);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(126, 240, 176, 0.24);
+  color: #7ef0b0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
 }
 
-.recognition-card--oss .recognition-icon {
-  background: rgba(245, 158, 11, 0.12);
-  color: #b45309;
-}
-
-.recognition-card--speaking .recognition-icon {
-  background: rgba(11, 51, 34, 0.08);
-  color: #114b34;
+.recognition-card:hover .recognition-icon {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(126, 240, 176, 0.45);
+  color: #a3f7c7;
 }
 
 .recognition-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
   font-family: var(--font-mono);
   font-size: 0.67rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   line-height: 1.3;
-  color: var(--cobalt-700);
+  color: rgba(217, 247, 230, 0.84);
+  text-align: right;
 }
 
-.recognition-card--oss .recognition-eyebrow {
-  color: #9a5800;
+.recognition-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3ddc84;
+  flex-shrink: 0;
 }
 
 .recognition-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.06rem;
+  font-size: 1.12rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-  color: var(--ink-950);
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  color: var(--pure-white);
 }
 
 .recognition-kpis {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
+  padding: 0.15rem var(--card-pad) 0;
 }
 
 .recognition-kpis--split {
@@ -1251,11 +1245,8 @@
   gap: 0.12rem;
   padding: 0.58rem 0.72rem;
   border-radius: 10px;
-  background: rgba(22, 138, 89, 0.07);
-}
-
-.recognition-card--oss .recognition-kpi {
-  background: rgba(245, 158, 11, 0.09);
+  background: #f3faf6;
+  border: 1px solid rgba(19, 80, 56, 0.10);
 }
 
 .recognition-kpi-val {
@@ -1277,6 +1268,7 @@
 
 .recognition-desc {
   margin: 0;
+  padding: 0 var(--card-pad);
   font-size: 0.87rem;
   line-height: 1.55;
   color: var(--ink-700);
@@ -1288,34 +1280,43 @@
 }
 
 .recognition-footer {
-  margin-top: auto;
-  padding-top: 0.35rem;
+  margin: auto var(--card-pad) var(--card-pad);
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.42rem;
+  gap: 0.48rem;
 }
 
 .recognition-footer .link-chip {
   margin-inline: 0;
-  padding: 0.32rem 0.76rem;
-  font-size: 0.8rem;
-  background: var(--pure-white);
-  border: 1px solid rgba(19, 80, 56, 0.16);
+  padding: 0.4rem 0.88rem;
   border-radius: 999px;
+  background: #f3faf6;
+  border: 1.5px solid rgba(22, 138, 89, 0.28);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cobalt-700);
 }
 
 .recognition-footer .link-chip:hover {
   background: var(--cobalt-600);
   border-color: var(--cobalt-600);
+  color: var(--pure-white);
 }
 
 @media (min-width: 860px) {
   .recognition-card {
     display: grid;
     grid-template-rows: subgrid;
-    grid-row: span 5;
-    row-gap: 0.72rem;
+    grid-row: span 4;
+    row-gap: 0.9rem;
     align-items: start;
+  }
+
+  .recognition-card-head {
+    align-self: stretch;
   }
 
   .recognition-kpis {
@@ -1329,7 +1330,7 @@
 
   .recognition-footer {
     align-self: end;
-    margin-top: 0;
+    margin: 0.15rem var(--card-pad) var(--card-pad);
   }
 }
 
@@ -1382,12 +1383,16 @@
     background: #ffffff !important;
     border-color: #d1d5db !important;
     box-shadow: none !important;
-    padding: 0.75rem 0.85rem !important;
+    padding: 0 0 0.75rem !important;
+    gap: 0.55rem !important;
     break-inside: avoid;
   }
 
-  .recognition-card::before {
-    display: none !important;
+  .recognition-card-head {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #d1d5db !important;
+    padding: 0.65rem 0.85rem !important;
+    gap: 0.35rem !important;
   }
 
   .recognition-eyebrow,
@@ -1398,9 +1403,19 @@
     color: #111827 !important;
   }
 
+  .recognition-eyebrow {
+    text-align: left !important;
+  }
+
+  .recognition-eyebrow::before,
   .recognition-icon,
   .recognition-footer {
     display: none !important;
+  }
+
+  .recognition-kpis,
+  .recognition-desc {
+    padding-inline: 0.85rem !important;
   }
 
   .recognition-kpi {
@@ -1446,11 +1461,6 @@
     color: #111827 !important;
     border-color: #d1d5db !important;
     box-shadow: none !important;
-  }
-
-  .exp-card::before,
-  .tshape-compact-col--depth::after {
-    display: none !important;
   }
 
   .impact-eyebrow,

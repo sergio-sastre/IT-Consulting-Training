@@ -24,7 +24,7 @@
     rel="stylesheet"
   >
   <link rel="stylesheet" href="styles.css?v=100">
-  <link rel="stylesheet" href="resume.css?v=27">
+  <link rel="stylesheet" href="resume.css?v=32">
 
   <script type="application/ld+json">
     {
@@ -108,7 +108,8 @@
             </h1>
             <p class="resume-lead">
               T-shaped <strong>Lead Engineer</strong> specialized in Android, driving high-impact features,
-              faster CI/CD pipelines, and testing cultures across Germany's leading digital products.
+              faster CI/CD pipelines, and verification-driven testing cultures that enable safe AI-assisted
+              delivery across Germany's leading digital products.
             </p>
             <div class="resume-meta-strip" aria-label="Location and working languages">
               <div class="resume-meta-loc">
@@ -178,18 +179,6 @@
                 <rect x="6" y="14" width="12" height="8" />
               </svg>
               Print / Save PDF
-            </button>
-            <button
-              type="button"
-              class="btn btn--primary btn--sm"
-              data-contact-modal
-              data-contact-topic="general"
-            >
-              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="20" height="16" x="2" y="4" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-              Get in Touch
             </button>
           </div>
         </div>
@@ -779,7 +768,7 @@
               <span class="service-tag">Testing Strategy &amp; TDD</span>
               <span class="service-tag">Extreme Programming (XP)</span>
               <span class="service-tag">Pair &amp; Mob Programming</span>
-              <span class="service-tag">AI-Augmented Workflows</span>
+              <span class="service-tag">AI-Assisted Workflows</span>
               <span class="service-tag">Tech Leadership &amp; Mentoring</span>
             </div>
           </div>
@@ -828,15 +817,17 @@
 
         <div class="recognition-grid">
           <article class="recognition-card recognition-card--gde reveal">
-            <div class="recognition-head">
-              <span class="recognition-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
-                </svg>
-              </span>
-              <span class="recognition-eyebrow">Google &middot; Since 2023</span>
+            <div class="recognition-card-head">
+              <div class="recognition-head">
+                <span class="recognition-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+                  </svg>
+                </span>
+                <span class="recognition-eyebrow">Google &middot; Since 2023</span>
+              </div>
+              <h3 class="recognition-title">Google Developer Expert (GDE) for Android</h3>
             </div>
-            <h3 class="recognition-title">Google Developer Expert (GDE) for Android</h3>
             <div class="recognition-kpis">
               <div class="recognition-kpi">
                 <span class="recognition-kpi-val">~150</span>
@@ -853,24 +844,30 @@
           </article>
 
           <article class="recognition-card recognition-card--oss reveal">
-            <div class="recognition-head">
-              <span class="recognition-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="8" r="6" />
-                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-                </svg>
-              </span>
-              <span class="recognition-eyebrow">Google &middot; Nominated by Engineers</span>
+            <div class="recognition-card-head">
+              <div class="recognition-head">
+                <span class="recognition-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                  </svg>
+                </span>
+                <span class="recognition-eyebrow">Google &middot; Nominated by Engineers</span>
+              </div>
+              <h3 class="recognition-title">Google Open Source Peer Bonus</h3>
             </div>
-            <h3 class="recognition-title">Google Open Source Peer Bonus</h3>
-            <div class="recognition-kpis">
+            <div class="recognition-kpis recognition-kpis--split">
               <div class="recognition-kpi">
                 <span class="recognition-kpi-val">2024</span>
                 <span class="recognition-kpi-label">Award Recipient</span>
               </div>
+              <div class="recognition-kpi">
+                <span class="recognition-kpi-val">1,050+</span>
+                <span class="recognition-kpi-label">GitHub Stars</span>
+              </div>
             </div>
             <p class="recognition-desc">
-              Awarded by Google for <strong>Android Screenshot Testing Playground</strong>, recognizing contributions to the Android testing open-source ecosystem.
+              Awarded by Google for <strong>Android Screenshot Testing Playground</strong>, alongside 2 open-source Android testing libraries and core ecosystem contributions.
             </p>
             <div class="recognition-footer">
               <a href="https://github.com/sergio-sastre/Android-screenshot-testing-playground" target="_blank" rel="noopener noreferrer" class="link-chip">Playground Repo</a>
@@ -879,17 +876,19 @@
           </article>
 
           <article class="recognition-card recognition-card--speaking reveal">
-            <div class="recognition-head">
-              <span class="recognition-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                  <line x1="12" y1="19" x2="12" y2="22" />
-                </svg>
-              </span>
-              <span class="recognition-eyebrow">Every Year Since 2021</span>
+            <div class="recognition-card-head">
+              <div class="recognition-head">
+                <span class="recognition-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                  </svg>
+                </span>
+                <span class="recognition-eyebrow">Every Year Since 2021</span>
+              </div>
+              <h3 class="recognition-title">International Tech Speaker</h3>
             </div>
-            <h3 class="recognition-title">International Tech Speaker</h3>
             <div class="recognition-kpis recognition-kpis--split">
               <div class="recognition-kpi">
                 <span class="recognition-kpi-val">14</span>
@@ -901,7 +900,7 @@
               </div>
             </div>
             <p class="recognition-desc">
-              <strong>Droidcon / nextapp DevCon Berlin</strong> (6 yrs), <strong>Droidcon Lisbon</strong> (5 yrs), and <strong>Droidcon London</strong> (1 yr).
+              Talks &amp; workshops on <strong>AI-driven UI TDD</strong>, <strong>screenshot &amp; property-based testing</strong>, and <strong>Compose Multiplatform</strong> &mdash; Droidcon / nextapp DevCon Berlin (6 yrs), Lisbon (5 yrs), and London (1 yr).
             </p>
             <div class="recognition-footer">
               <a href="speaking.html" class="link-chip link-chip--internal">All Talks &amp; Media</a>
