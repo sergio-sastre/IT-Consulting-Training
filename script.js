@@ -668,6 +668,28 @@
         const base = labelEl.getAttribute('data-ribbon-label') || 'Current';
         labelEl.textContent = `${base} · ${shortDur}`;
       }
+      document.querySelectorAll('[data-ribbon-short-dur]').forEach((el) => {
+        el.textContent = shortDur;
+      });
+      const currentLaneFill = document.querySelector('[data-lane-current]');
+      if (currentLaneFill) {
+        currentLaneFill.setAttribute('data-lane-months', String(totalMonths));
+      }
+      const laneFills = Array.from(document.querySelectorAll('.ribbon-lane-fill[data-lane-months]'));
+      if (laneFills.length > 0) {
+        const chronological = laneFills.slice().reverse();
+        const totalSpanMonths = chronological.reduce(
+          (sum, el) => sum + Math.max(1, Number(el.getAttribute('data-lane-months')) || 1),
+          0
+        );
+        let offsetMonths = 0;
+        chronological.forEach((el) => {
+          const months = Math.max(1, Number(el.getAttribute('data-lane-months')) || 1);
+          el.style.left = `${((offsetMonths / totalSpanMonths) * 100).toFixed(2)}%`;
+          el.style.width = `${((months / totalSpanMonths) * 100).toFixed(2)}%`;
+          offsetMonths += months;
+        });
+      }
       ribbonCurrent.setAttribute(
         'data-tooltip',
         `Deutsche Bahn Systel · Aug 2023–Present (${longDur})`
@@ -675,12 +697,54 @@
     }
   }
 
-  const ribbonSegments = document.querySelectorAll('.ribbon-seg[data-jump]');
-  if (ribbonSegments.length > 0) {
+  const ribbonCard = document.querySelector('.career-ribbon-card');
+  const ribbonBar = ribbonCard ? ribbonCard.querySelector('.career-ribbon-bar') : null;
+  if (ribbonCard && ribbonBar) {
+    const ribbonSegLabels = Array.from(ribbonBar.querySelectorAll('.ribbon-seg-label'));
+    const compactMq = window.matchMedia('(max-width: 959px)');
+
+    const checkRibbonFit = () => {
+      if (compactMq.matches) {
+        ribbonCard.classList.remove('is-compact-ribbon');
+        return;
+      }
+      const wasCompact = ribbonCard.classList.contains('is-compact-ribbon');
+      if (wasCompact) {
+        ribbonCard.classList.remove('is-compact-ribbon');
+      }
+      const hasEllipsis = ribbonSegLabels.some(
+        (label) => label.scrollWidth > label.clientWidth
+      );
+      ribbonCard.classList.toggle('is-compact-ribbon', hasEllipsis);
+    };
+
+    checkRibbonFit();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(checkRibbonFit);
+    }
+
+    if (typeof ResizeObserver === 'function') {
+      let rafId = 0;
+      let lastWidth = Math.round(ribbonCard.getBoundingClientRect().width);
+      const ro = new ResizeObserver((entries) => {
+        const nextWidth = Math.round(entries[0].contentRect.width);
+        if (nextWidth === lastWidth) return;
+        lastWidth = nextWidth;
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(checkRibbonFit);
+      });
+      ro.observe(ribbonCard);
+    } else {
+      window.addEventListener('resize', checkRibbonFit, { passive: true });
+    }
+  }
+
+  const jumpTriggers = document.querySelectorAll('[data-jump]');
+  if (jumpTriggers.length > 0) {
     const allFilterPill = document.querySelector('.filter-pill[data-filter="all"]');
-    ribbonSegments.forEach((seg) => {
-      seg.addEventListener('click', () => {
-        const selector = seg.getAttribute('data-jump');
+    jumpTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const selector = trigger.getAttribute('data-jump');
         if (!selector) return;
         const target = document.querySelector(selector);
         if (!target) return;

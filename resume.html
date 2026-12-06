@@ -24,7 +24,7 @@
     rel="stylesheet"
   >
   <link rel="stylesheet" href="styles.css?v=100">
-  <link rel="stylesheet" href="resume.css?v=34">
+  <link rel="stylesheet" href="resume.css?v=40">
 
   <script type="application/ld+json">
     {
@@ -315,6 +315,7 @@
           <div class="career-ribbon-header">
             <span class="career-ribbon-title"><span data-years-since="2014-03">12+</span> Years Proportional Span</span>
             <span class="career-ribbon-hint">Click any role to jump below</span>
+            <span class="career-ribbon-hint-mobile">Tap any role to jump</span>
           </div>
 
           <div class="career-ribbon-bar" role="list">
@@ -406,6 +407,65 @@
             <span>2023</span>
             <span>Present</span>
           </div>
+
+          <div class="career-ribbon-lanes" role="list" aria-label="Career span by role — tap any role to jump below">
+            <button type="button" class="ribbon-lane ribbon-lane--current" data-jump="#exp-db" role="listitem">
+              <span class="ribbon-lane-name">Deutsche Bahn</span>
+              <span class="ribbon-lane-track" aria-hidden="true">
+                <span class="ribbon-lane-fill ribbon-lane-fill--current" data-lane-months="40" data-lane-current style="left: 74.19%; width: 25.81%"></span>
+              </span>
+              <span class="ribbon-lane-dur" data-ribbon-short-dur>3y+</span>
+            </button>
+            <button type="button" class="ribbon-lane" data-jump="#exp-appdev" role="listitem">
+              <span class="ribbon-lane-name">appDev</span>
+              <span class="ribbon-lane-track" aria-hidden="true">
+                <span class="ribbon-lane-fill ribbon-lane-fill--minor" data-lane-months="3" style="left: 72.26%; width: 1.94%"></span>
+              </span>
+              <span class="ribbon-lane-dur">3m</span>
+            </button>
+            <button type="button" class="ribbon-lane" data-jump="#exp-hermes" role="listitem">
+              <span class="ribbon-lane-name">Hermes</span>
+              <span class="ribbon-lane-track" aria-hidden="true">
+                <span class="ribbon-lane-fill ribbon-lane-fill--mid" data-lane-months="17" style="left: 61.29%; width: 10.97%"></span>
+              </span>
+              <span class="ribbon-lane-dur">1y 5m</span>
+            </button>
+            <button type="button" class="ribbon-lane" data-jump="#exp-autoscout24" role="listitem">
+              <span class="ribbon-lane-name">AutoScout24</span>
+              <span class="ribbon-lane-track" aria-hidden="true">
+                <span class="ribbon-lane-fill ribbon-lane-fill--mid" data-lane-months="7" style="left: 56.77%; width: 4.52%"></span>
+              </span>
+              <span class="ribbon-lane-dur">7m</span>
+            </button>
+            <button type="button" class="ribbon-lane" data-jump="#exp-check24" role="listitem">
+              <span class="ribbon-lane-name">CHECK24</span>
+              <span class="ribbon-lane-track" aria-hidden="true">
+                <span class="ribbon-lane-fill ribbon-lane-fill--strong" data-lane-months="65" style="left: 14.84%; width: 41.94%"></span>
+              </span>
+              <span class="ribbon-lane-dur">5y 5m</span>
+            </button>
+            <button type="button" class="ribbon-lane" data-jump="#exp-bredex" role="listitem">
+              <span class="ribbon-lane-name">Bredex</span>
+              <span class="ribbon-lane-track" aria-hidden="true">
+                <span class="ribbon-lane-fill ribbon-lane-fill--minor" data-lane-months="13" style="left: 6.45%; width: 8.39%"></span>
+              </span>
+              <span class="ribbon-lane-dur">1y 1m</span>
+            </button>
+            <button type="button" class="ribbon-lane" data-jump="#exp-lieferando" role="listitem">
+              <span class="ribbon-lane-name">Pizza.de</span>
+              <span class="ribbon-lane-track" aria-hidden="true">
+                <span class="ribbon-lane-fill ribbon-lane-fill--soft" data-lane-months="10" style="left: 0%; width: 6.45%"></span>
+              </span>
+              <span class="ribbon-lane-dur">10m</span>
+            </button>
+            <div class="career-ribbon-lanes-axis" aria-hidden="true">
+              <div class="career-ribbon-lanes-axis-ticks">
+                <span>2014</span>
+                <span>2020</span>
+                <span>Present</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Major Engagements Timeline -->
@@ -476,14 +536,35 @@
               </ul>
 
               <div class="exp-tags" aria-label="Technologies and practices">
-                <span class="service-tag">AI-Assisted Workflows</span>
-                <span class="service-tag">Screenshot Testing</span>
-                <span class="service-tag">Testing Strategy</span>
+                <span class="service-tag">Java/Kotlin</span>
+                <span class="service-tag">Jetpack Compose</span>
                 <span class="service-tag">CI/CD &amp; DevOps</span>
-                <span class="service-tag">Deep Linking</span>
+                <span class="service-tag">Testing Strategy</span>
+                <span class="service-tag">AI-Assisted</span>
+                <span class="service-tag">Architecture</span>
               </div>
             </div>
           </article>
+
+          <!-- Bridge: appDev GmbH (May–Aug 2023) -->
+          <div class="timeline-bridge reveal">
+            <div class="timeline-bridge-rail">
+              <span class="timeline-bridge-period">May &ndash; Aug 2023</span>
+              <span class="timeline-bridge-dur">3 mos</span>
+            </div>
+            <button
+              type="button"
+              class="timeline-bridge-btn"
+              data-jump="#exp-appdev"
+              aria-label="Jump to appDev GmbH in Additional Projects below"
+            >
+              <span class="timeline-bridge-copy">
+                <strong>appDev GmbH</strong>
+                <span class="timeline-bridge-detail">&middot; In-House Kotlin Multiplatform</span>
+              </span>
+              <span class="timeline-bridge-action">Details below <span class="timeline-bridge-arrow" aria-hidden="true">&darr;</span></span>
+            </button>
+          </div>
 
           <!-- 2. Hermes Germany GmbH -->
           <article
@@ -526,10 +607,10 @@
               </ul>
 
               <div class="exp-tags" aria-label="Technologies and practices">
-                <span class="service-tag">Extreme Programming (XP)</span>
-                <span class="service-tag">TDD</span>
+                <span class="service-tag">Kotlin</span>
+                <span class="service-tag">TDD &amp; XP</span>
                 <span class="service-tag">Pair &amp; Mob Programming</span>
-                <span class="service-tag">Map SDK Migration</span>
+                <span class="service-tag">Maps SDK</span>
               </div>
             </div>
           </article>
@@ -575,9 +656,7 @@
               </ul>
 
               <div class="exp-tags" aria-label="Technologies and practices">
-                <span class="service-tag">High-Traffic UI</span>
-                <span class="service-tag">Search Redesign</span>
-                <span class="service-tag">Zero-Bug Delivery</span>
+                <span class="service-tag">Kotlin</span>
               </div>
             </div>
           </article>
@@ -665,14 +744,34 @@
               </div>
 
               <div class="exp-tags" aria-label="Technologies and practices">
-                <span class="service-tag">WebSockets Architecture</span>
+                <span class="service-tag">Java/Kotlin</span>
+                <span class="service-tag">WebSockets</span>
                 <span class="service-tag">CI/CD &amp; DevOps</span>
-                <span class="service-tag">PSD2 &amp; FinTech</span>
                 <span class="service-tag">Testing Strategy</span>
-                <span class="service-tag">80+ Devs Mentored</span>
+                <span class="service-tag">Mentoring</span>
               </div>
             </div>
           </article>
+
+          <!-- Bridge: Bredex GmbH (Jan 2015–Jan 2016) -->
+          <div class="timeline-bridge reveal">
+            <div class="timeline-bridge-rail">
+              <span class="timeline-bridge-period">Jan 2015 &ndash; Jan 2016</span>
+              <span class="timeline-bridge-dur">1 yr 1 mo</span>
+            </div>
+            <button
+              type="button"
+              class="timeline-bridge-btn"
+              data-jump="#exp-bredex"
+              aria-label="Jump to Bredex GmbH in Additional Projects below"
+            >
+              <span class="timeline-bridge-copy">
+                <strong>Bredex GmbH</strong>
+                <span class="timeline-bridge-detail">&middot; Android Client Consulting</span>
+              </span>
+              <span class="timeline-bridge-action">Details below <span class="timeline-bridge-arrow" aria-hidden="true">&darr;</span></span>
+            </button>
+          </div>
 
           <!-- 5. Pizza.de (acquired by Lieferando) -->
           <article
@@ -703,8 +802,7 @@
               </p>
 
               <div class="exp-tags" aria-label="Technologies and practices">
-                <span class="service-tag">Android App Development</span>
-                <span class="service-tag">Tablet UX</span>
+                <span class="service-tag">Java</span>
               </div>
             </div>
           </article>
@@ -730,7 +828,6 @@
               </p>
               <div class="exp-tags">
                 <span class="service-tag">Kotlin Multiplatform</span>
-                <span class="service-tag">Cross-Platform</span>
               </div>
             </article>
 
@@ -745,8 +842,7 @@
                 Delivered Android apps for internal projects and client consulting, including a <strong>cargo-bike booking application</strong>.
               </p>
               <div class="exp-tags">
-                <span class="service-tag">Client Consulting</span>
-                <span class="service-tag">Android</span>
+                <span class="service-tag">Java</span>
               </div>
             </article>
           </div>
@@ -972,6 +1068,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=26" defer></script>
+  <script src="script.js?v=31" defer></script>
 </body>
 </html>
