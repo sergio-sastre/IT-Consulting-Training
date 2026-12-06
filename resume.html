@@ -20,11 +20,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Outfit:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400;1,6..12,500;1,6..12,600&family=Outfit:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   >
   <link rel="stylesheet" href="styles.css?v=100">
-  <link rel="stylesheet" href="resume.css?v=26">
+  <link rel="stylesheet" href="resume.css?v=27">
 
   <script type="application/ld+json">
     {
@@ -111,16 +111,21 @@
               faster CI/CD pipelines, and testing cultures across Germany's leading digital products.
             </p>
             <div class="resume-meta-strip" aria-label="Location and working languages">
-              <span class="resume-meta-loc">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <span>Munich, DE</span>
-              </span>
+              <div class="resume-meta-loc">
+                <span class="resume-meta-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <span class="resume-meta-text">
+                  <strong>Munich</strong>
+                  <span class="resume-meta-sub">Germany</span>
+                </span>
+              </div>
               <span class="resume-meta-divider" aria-hidden="true"></span>
-              <span class="resume-lang-list">
-                <span class="resume-lang-item">
+              <div class="resume-lang-list">
+                <div class="resume-lang-item">
                   <span class="flag-badge flag-badge--xs" aria-hidden="true">
                     <svg viewBox="0 0 36 36">
                       <rect width="36" height="9" y="0" fill="#AA151B" />
@@ -128,9 +133,12 @@
                       <rect width="36" height="9" y="27" fill="#AA151B" />
                     </svg>
                   </span>
-                  <strong>Spanish</strong> <span class="resume-lang-level">Native</span>
-                </span>
-                <span class="resume-lang-item">
+                  <span class="resume-meta-text">
+                    <strong>Spanish</strong>
+                    <span class="resume-lang-level">Native</span>
+                  </span>
+                </div>
+                <div class="resume-lang-item">
                   <span class="flag-badge flag-badge--xs" aria-hidden="true">
                     <svg viewBox="0 0 36 36">
                       <rect width="36" height="36" fill="#012169" />
@@ -140,9 +148,12 @@
                       <path d="M18 0V36M0 18H36" stroke="#C8102E" stroke-width="6" />
                     </svg>
                   </span>
-                  <strong>English</strong> <span class="resume-lang-level">Fluent</span>
-                </span>
-                <span class="resume-lang-item">
+                  <span class="resume-meta-text">
+                    <strong>English</strong>
+                    <span class="resume-lang-level">Fluent</span>
+                  </span>
+                </div>
+                <div class="resume-lang-item">
                   <span class="flag-badge flag-badge--xs" aria-hidden="true">
                     <svg viewBox="0 0 36 36">
                       <rect width="36" height="12" y="0" fill="#111111" />
@@ -150,9 +161,12 @@
                       <rect width="36" height="12" y="24" fill="#FFCE00" />
                     </svg>
                   </span>
-                  <strong>German</strong> <span class="resume-lang-level">Fluent</span>
-                </span>
-              </span>
+                  <span class="resume-meta-text">
+                    <strong>German</strong>
+                    <span class="resume-lang-level">Fluent</span>
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -184,15 +198,15 @@
         <div class="impact-grid" aria-label="Headline career achievements">
           <article class="impact-card">
             <span class="impact-eyebrow">Quality &middot; Deutsche Bahn</span>
-            <div class="impact-number">&lt;5 <span class="impact-number-sub">bugs</span></div>
-            <h2 class="impact-label">In 1 full year of releases</h2>
+            <div class="impact-number">&lt;5 <span class="impact-number-sub">bugs in 1 yr</span></div>
+            <h2 class="impact-label">Zero release-blocking bugs</h2>
             <p class="impact-desc">
-              All low-criticality &mdash; achieved by proposing and embedding an improved testing approach.
+              On my Android feature team: low-criticality bugs only, zero release delays &mdash; via behavior-focused &amp; screenshot UI testing.
             </p>
-            <div class="impact-viz" aria-label="Release quality across 52 weeks (1 year) with under 5 low-criticality bugs and zero critical bugs">
+            <div class="impact-viz" aria-label="Android feature team release quality across 52 weeks (1 year) with under 5 low-criticality bugs and zero release-blocking bugs">
               <div class="viz-release-grid" id="viz-release-grid" aria-hidden="true"></div>
               <div class="viz-caption">
-                <span>52 weeks (1 yr)</span>
+                <span>52 weeks</span>
                 <span class="viz-caption-amber">&lt;5 low-crit</span>
               </div>
             </div>
@@ -200,10 +214,10 @@
 
           <article class="impact-card">
             <span class="impact-eyebrow">DevOps Speed &middot; Deutsche Bahn</span>
-            <div class="impact-number">1h 30m <span class="impact-number-sub">&rarr; &lt;1h</span></div>
-            <h2 class="impact-label">CI/CD pipeline cut by 33%+</h2>
+            <div class="impact-number">33%+ <span class="impact-number-sub">faster CI/CD</span></div>
+            <h2 class="impact-label">Cut 1h 30m pipelines to under 1h</h2>
             <p class="impact-desc">
-              Streamlined build &amp; verification pipelines for faster developer feedback loops.
+              Achieved via Gradle caching fixes, job parallelization, and change-scoped test runs.
             </p>
             <div class="impact-viz" aria-label="Pipeline duration reduced from 90 minutes to under 60 minutes">
               <div class="viz-bars" aria-hidden="true">
@@ -227,12 +241,12 @@
 
           <article class="impact-card">
             <span class="impact-eyebrow">Mentorship &middot; CHECK24</span>
-            <div class="impact-number">80+ <span class="impact-number-sub">engineers</span></div>
+            <div class="impact-number">80+ <span class="impact-number-sub">Android engineers</span></div>
             <h2 class="impact-label">Trained &amp; mentored company-wide</h2>
             <p class="impact-desc">
               Led workshops and tech talks on automated testing best practices and clean craft.
             </p>
-            <div class="impact-viz" aria-label="Mentorship reach expanding from team to cross-team to 80+ engineers company-wide">
+            <div class="impact-viz" aria-label="Mentorship reach expanding from team to cross-team to 80+ Android engineers company-wide">
               <div class="viz-arcs-wrap" aria-hidden="true">
                 <svg class="viz-arcs-svg" viewBox="0 0 180 56" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M 18 50 A 72 72 0 0 1 162 50" stroke="rgba(22, 138, 89, 0.22)" stroke-width="5" stroke-linecap="round" />
@@ -419,7 +433,7 @@
                   </div>
                   <p class="exp-role">
                     Android &amp; DevOps Engineer
-                    <span class="exp-role-mode">&middot; Freelance &amp; Consulting</span>
+                    <span class="exp-role-mode">&middot; Independent Freelancer since Nov 2025</span>
                   </p>
                 </div>
 
@@ -430,42 +444,42 @@
 
               <div class="exp-milestones exp-milestones--dual" aria-label="Project milestones at Deutsche Bahn Systel">
                 <div class="exp-milestone-box">
-                  <span class="exp-milestone-eyebrow">Current &middot; Maintenance &amp; Quality Milestone</span>
+                  <span class="exp-milestone-eyebrow">Nov 2025 &ndash; Present &middot; Maintenance &amp; Quality</span>
                   <span class="exp-milestone-role">Android &amp; DevOps Engineer</span>
                   <span class="exp-milestone-meta">Independent Freelancer</span>
                 </div>
                 <div class="exp-milestone-box">
-                  <span class="exp-milestone-eyebrow">Initial &middot; Product Revamp Milestone</span>
+                  <span class="exp-milestone-eyebrow">Aug 2023 &ndash; Oct 2025 &middot; Product Revamp</span>
                   <span class="exp-milestone-role">Android Engineer</span>
                   <span class="exp-milestone-meta">External Consultant via appDev</span>
                 </div>
               </div>
 
               <p class="exp-summary">
-                Android application enabling real-time communication between train stewards across trains, streamlining delay reporting and operational coordination.
+                Android applications enabling real-time communication between train stewards across trains, streamlining delay reporting and operational coordination.
               </p>
 
               <ul class="exp-highlights">
                 <li>
-                  <strong>Testing Strategy &amp; Release Quality:</strong> Proposed an improved testing approach and worked with the team to achieve <strong>under 5 bugs across a full year of releases</strong> &mdash; all low-criticality.
+                  <strong>Testing Strategy &amp; Release Quality:</strong> Added <em>screenshot UI tests</em> and shifted unit tests from implementation details to <em>behavior-focused coverage</em> within my Android feature team &mdash; achieving <em>zero release-blocking bugs</em> and <em>under 5 low-criticality bugs</em> across a full year.
                 </li>
                 <li>
-                  <strong>CI/CD Pipeline Acceleration:</strong> Supported DevOps initiatives reducing CI/CD pipeline time from <strong>1h 30m to under 1h</strong>.
+                  <strong>CI/CD Pipeline Acceleration:</strong> Teamed up with a colleague to reduce CI/CD pipeline time from <em>1h 30m to under 1h</em> by auditing <em>Gradle cache misses</em>, <em>parallelizing pipeline jobs</em>, and scoping <em>expensive test runs to affected changes only</em>.
                 </li>
                 <li>
-                  <strong>Deep Link Architecture:</strong> Conceptually designed and implemented deep linking across a complex <strong>multi-backstack navigation</strong> architecture &mdash; enabling the notification system to route train workers directly to the right operational screens.
+                  <strong>Deep Link Architecture:</strong> Conceptually designed and implemented deep linking across a complex <em>multi-backstack navigation</em> architecture &mdash; enabling the notification system to route train workers directly to the right operational screens.
                 </li>
                 <li>
-                  <strong>Milestone-Driven Feature Delivery:</strong> Shipped high-impact features on time &mdash; including notification channels and train delay reporting &mdash; relentlessly prioritizing impact without compromising quality.
+                  <strong>Feature Delivery:</strong> Designed, implemented, and shipped high-impact features continuously and on time <em>across two applications</em> &mdash; using <em>AI-assisted workflows backed by behavior-focused tests</em> to accelerate delivery while maintaining or raising quality.
                 </li>
               </ul>
 
               <div class="exp-tags" aria-label="Technologies and practices">
-                <span class="service-tag">Android</span>
-                <span class="service-tag">CI/CD &amp; DevOps</span>
+                <span class="service-tag">AI-Assisted Workflows</span>
+                <span class="service-tag">Screenshot Testing</span>
                 <span class="service-tag">Testing Strategy</span>
+                <span class="service-tag">CI/CD &amp; DevOps</span>
                 <span class="service-tag">Deep Linking</span>
-                <span class="service-tag">Notification Channels</span>
               </div>
             </div>
           </article>
@@ -503,7 +517,7 @@
 
               <ul class="exp-highlights">
                 <li>
-                  <strong>Extreme Programming (XP):</strong> Applied daily <strong>TDD</strong>, <strong>Pair Programming</strong>, and <strong>Mob Programming</strong> to sustain top-tier software quality.
+                  <strong>Extreme Programming (XP):</strong> Applied daily <em>TDD</em>, <em>Pair Programming</em>, and <em>Mob Programming</em> to sustain top-tier software quality.
                 </li>
                 <li>
                   <strong>On-Time Map SDK Migration:</strong> Delivered a major core map SDK migration on schedule while maintaining courier UX speed and reliability.
@@ -555,7 +569,7 @@
                   <strong>#1 Most-Used Screen Redesign:</strong> Shaped and implemented the redesign of the Search screen &mdash; the highest-traffic screen in the entire app.
                 </li>
                 <li>
-                  <strong>Zero-Bug Delivery Ahead of Deadline:</strong> Integrated the Leasing feature into Search ahead of a tight deadline with <strong>zero known bugs</strong>.
+                  <strong>Zero-Bug Delivery Ahead of Deadline:</strong> Integrated the Leasing feature into Search ahead of a tight deadline with <em>zero known bugs</em>.
                 </li>
                 <li>
                   <strong>First Platform to Ship:</strong> Completed the first frontend implementation of Leasing across Android, iOS, and Web while meeting schedule and quality standards.
@@ -603,13 +617,13 @@
 
               <ul class="exp-highlights">
                 <li>
-                  <strong>Germany's First PSD2 Multi-Banking App:</strong> Led the architectural migration to <strong>WebSockets</strong>, launching ahead of competitors.
+                  <strong>Germany's First PSD2 Multi-Banking App:</strong> Led the architectural migration to <em>WebSockets</em>, launching ahead of competitors.
                 </li>
                 <li>
-                  <strong>3 Hotfixes in 4.5 Years &amp; Team DevOps:</strong> Handled DevOps workflows for the team and drove a high-quality testing culture, achieving remarkable stability on a continuous <strong>3-week release cycle</strong>.
+                  <strong>3 Hotfixes in 4.5 Years &amp; Team DevOps:</strong> Handled DevOps workflows for the team and drove a high-quality testing culture, achieving remarkable stability on a continuous <em>3-week release cycle</em>.
                 </li>
                 <li>
-                  <strong>Mentored 80+ Developers:</strong> Led company-wide tech talks and workshops on automated testing best practices.
+                  <strong>Mentored 80+ Android Engineers:</strong> Led company-wide tech talks and workshops on automated testing best practices.
                 </li>
               </ul>
 

@@ -67,33 +67,35 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem 0.9rem;
-  margin-top: 0.9rem;
-  padding-top: 0.8rem;
+  gap: 0.75rem 1.15rem;
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
   border-top: 1px solid rgba(19, 80, 56, 0.11);
-  font-size: 0.8rem;
-  line-height: 1.3;
   color: var(--ink-700);
 }
 
-.resume-meta-loc {
+.resume-meta-loc,
+.resume-lang-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.34rem;
-  font-weight: 600;
-  color: var(--ink-800);
+  gap: 0.48rem;
   white-space: nowrap;
 }
 
-.resume-meta-loc svg {
-  color: var(--cobalt-600);
+.resume-meta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--cobalt-700);
   flex-shrink: 0;
 }
 
 .resume-meta-divider {
   width: 1px;
-  height: 0.95rem;
-  background: rgba(19, 80, 56, 0.20);
+  height: 1.65rem;
+  background: rgba(19, 80, 56, 0.16);
   flex-shrink: 0;
 }
 
@@ -101,33 +103,34 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 0.95rem;
+  gap: 0.65rem 1.25rem;
 }
 
-.resume-lang-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.34rem;
-  white-space: nowrap;
+.resume-meta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  line-height: 1.15;
 }
 
-.resume-lang-item strong {
+.resume-meta-text strong {
+  font-size: 0.8rem;
   color: var(--ink-950);
   font-weight: 600;
 }
 
+.resume-meta-sub,
 .resume-lang-level {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
-  color: var(--cobalt-700);
-  background: rgba(22, 138, 89, 0.09);
-  padding: 0.08rem 0.38rem;
-  border-radius: 4px;
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: var(--ink-500);
+  letter-spacing: 0.01em;
 }
 
 .flag-badge--xs {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border: 1.5px solid rgba(19, 80, 56, 0.14);
   box-shadow: none;
 }
@@ -843,6 +846,12 @@
   font-weight: 700;
 }
 
+.exp-highlights em {
+  font-style: italic;
+  color: var(--ink-800);
+  font-weight: 500;
+}
+
 .exp-callout {
   display: flex;
   flex-wrap: nowrap;
@@ -1407,10 +1416,17 @@
   }
 
   .resume-meta-loc,
+  .resume-meta-sub,
   .resume-lang-level {
     color: #374151 !important;
     background: transparent !important;
     padding: 0 !important;
+  }
+
+  .resume-meta-icon {
+    color: #374151 !important;
+    background: transparent !important;
+    border-color: #d1d5db !important;
   }
 
   .tshape-compact-col--depth {
