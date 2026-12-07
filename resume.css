@@ -1704,7 +1704,8 @@
     display: none !important;
   }
 
-  .reveal {
+  .reveal,
+  .reveal-pending {
     opacity: 1 !important;
     transform: none !important;
   }

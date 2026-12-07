@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // 1. Scroll Reveal
+  // 1. Scroll Reveal (progressive enhancement — never hides above-the-fold or no-JS content)
   const revealElements = document.querySelectorAll('.reveal');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -14,7 +14,7 @@
             el.classList.add('is-visible');
             obs.unobserve(el);
             window.setTimeout(() => {
-              el.classList.remove('reveal', 'is-visible');
+              el.classList.remove('reveal', 'reveal-pending', 'is-visible');
             }, 420);
           }
         });
@@ -22,9 +22,17 @@
       { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
     );
 
-    revealElements.forEach((el) => observer.observe(el));
+    revealElements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 80) {
+        el.classList.remove('reveal');
+      } else {
+        el.classList.add('reveal-pending');
+        observer.observe(el);
+      }
+    });
   } else {
-    revealElements.forEach((el) => el.classList.remove('reveal'));
+    revealElements.forEach((el) => el.classList.remove('reveal', 'reveal-pending'));
   }
 
   // 1b. Mobile Navigation Drawer & Sticky Header Scroll Shadow (All Pages)
@@ -780,7 +788,7 @@
           group.hidden = !show;
           if (show) {
             group.querySelectorAll('.reveal').forEach((el) => {
-              el.classList.remove('reveal', 'is-visible');
+              el.classList.remove('reveal', 'reveal-pending', 'is-visible');
             });
           }
         });

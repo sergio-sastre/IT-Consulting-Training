@@ -3701,14 +3701,14 @@ dialog.contact-modal::backdrop {
   }
 }
 
-/* Subtle Reveal */
-.reveal {
+/* Subtle Reveal (progressive enhancement — visible by default for crawlers & no-JS) */
+.reveal-pending {
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 380ms var(--ease-out), transform 380ms var(--ease-out);
 }
 
-.reveal.is-visible {
+.reveal-pending.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -3718,7 +3718,8 @@ dialog.contact-modal::backdrop {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .reveal-pending {
     opacity: 1;
     transform: none;
     transition: none;

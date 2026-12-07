@@ -46,30 +46,107 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Outfit:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="styles.css?v=100">
+  <link rel="stylesheet" href="styles.css?v=101">
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Sergio Sastre Flórez",
-      "jobTitle": "Lead Engineer & Freelance Consultant",
-      "award": [
-        "Google Developer Expert (GDE) for Android",
-        "2024 Google Open Source Peer Bonus Award"
-      ],
-      "knowsLanguage": ["Spanish", "English", "German"],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Munich",
-        "addressCountry": "DE"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/sergio-sastre-florez-75b62754/",
-        "https://github.com/sergio-sastre",
-        "https://www.youtube.com/@sergio-sastre",
-        "https://x.com/Gio_Sastre",
-        "https://sergiosastre.hashnode.dev/"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://sergio-sastre.github.io/#website",
+          "url": "https://sergio-sastre.github.io/",
+          "name": "Sergio Sastre Flórez",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://sergio-sastre.github.io/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://sergio-sastre.github.io/#person",
+          "name": "Sergio Sastre Flórez",
+          "url": "https://sergio-sastre.github.io/",
+          "image": "https://sergio-sastre.github.io/assets/sergio-avatar.jpg",
+          "jobTitle": "Android Consultant, Lead Engineer & Google Developer Expert",
+          "description": "Freelance Android Consultant, Lead Engineer & Android GDE in Munich with 12+ years of experience helping Android teams ship reliable software faster.",
+          "award": [
+            "Google Developer Expert (GDE) for Android",
+            "2024 Google Open Source Peer Bonus Award"
+          ],
+          "knowsAbout": [
+            "Android Development",
+            "Kotlin",
+            "Jetpack Compose",
+            "Compose Multiplatform",
+            "Screenshot Testing",
+            "Property-Based Testing",
+            "CI/CD",
+            "Mobile Architecture",
+            "AI-Augmented Software Engineering"
+          ],
+          "knowsLanguage": ["Spanish", "English", "German"],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Munich",
+            "addressCountry": "DE"
+          },
+          "sameAs": [
+            "https://me.developers.google.com/u/sergio-sastre",
+            "https://www.linkedin.com/in/sergio-sastre-florez-75b62754/",
+            "https://github.com/sergio-sastre",
+            "https://www.youtube.com/@sergio-sastre",
+            "https://x.com/Gio_Sastre",
+            "https://sergiosastre.hashnode.dev/",
+            "https://speakerdeck.com/gio_sastre"
+          ]
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://sergio-sastre.github.io/#service",
+          "name": "Sergio Sastre Flórez — Android Consulting & Training",
+          "url": "https://sergio-sastre.github.io/",
+          "image": "https://sergio-sastre.github.io/assets/og-image.png",
+          "founder": { "@id": "https://sergio-sastre.github.io/#person" },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Munich",
+            "addressCountry": "DE"
+          },
+          "areaServed": [
+            { "@type": "Country", "name": "Germany" },
+            { "@type": "Place", "name": "Europe" },
+            "Remote"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Android Consulting & Training Services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Architecture & Feature Delivery",
+                  "description": "Hands-on Android engineering alongside your team to architect and ship maintainable, business-critical features."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Testing & CI/CD Audit",
+                  "description": "2–4 week audit of Android testing and CI/CD bottlenecks with a prioritized roadmap for faster, safer feedback loops."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "AI-Augmented Engineering Workshops",
+                  "description": "Hands-on training for Android teams on AI-driven UI TDD, screenshot testing, and verification workflows without regressions."
+                }
+              }
+            ]
+          }
+        }
       ]
     }
   </script>
@@ -143,6 +220,8 @@
                       class="avatar-img"
                       width="174"
                       height="174"
+                      fetchpriority="high"
+                      decoding="async"
                     >
                   </div>
                 </div>
@@ -580,11 +659,13 @@
                     <span class="testimonial-role">VP of Engineering &middot; FinTech Scale-up</span>
                   </div>
                   <img
-                    src="assets/testimonial-1.jpg"
+                    src="assets/testimonial-1.webp"
                     alt="Alex Müller"
                     class="testimonial-avatar"
                     width="64"
                     height="64"
+                    loading="lazy"
+                    decoding="async"
                   >
                 </figcaption>
                 <blockquote class="testimonial-quote">
@@ -601,11 +682,13 @@
                     <span class="testimonial-role">Head of Mobile &middot; Mobility Platform</span>
                   </div>
                   <img
-                    src="assets/testimonial-2.jpg"
+                    src="assets/testimonial-2.webp"
                     alt="Sarah Weber"
                     class="testimonial-avatar"
                     width="64"
                     height="64"
+                    loading="lazy"
+                    decoding="async"
                   >
                 </figcaption>
                 <blockquote class="testimonial-quote">
@@ -622,11 +705,13 @@
                     <span class="testimonial-role">Engineering Manager &middot; E-Commerce App</span>
                   </div>
                   <img
-                    src="assets/testimonial-3.jpg"
+                    src="assets/testimonial-3.webp"
                     alt="Marcus Klein"
                     class="testimonial-avatar"
                     width="64"
                     height="64"
+                    loading="lazy"
+                    decoding="async"
                   >
                 </figcaption>
                 <blockquote class="testimonial-quote">
@@ -692,6 +777,8 @@
                   class="gde-badge-img"
                   width="600"
                   height="213"
+                  loading="lazy"
+                  decoding="async"
                 >
                 <img
                   src="assets/gde-android-2024.png"
@@ -699,6 +786,8 @@
                   class="gde-badge-img"
                   width="600"
                   height="213"
+                  loading="lazy"
+                  decoding="async"
                 >
                 <img
                   src="assets/gde-android-2025.png"
@@ -706,6 +795,8 @@
                   class="gde-badge-img"
                   width="600"
                   height="213"
+                  loading="lazy"
+                  decoding="async"
                 >
                 <img
                   src="assets/gde-android-2026.png"
@@ -713,6 +804,8 @@
                   class="gde-badge-img"
                   width="1024"
                   height="363"
+                  loading="lazy"
+                  decoding="async"
                 >
               </div>
             </div>
@@ -750,6 +843,8 @@
                   class="award-badge-img"
                   width="485"
                   height="264"
+                  loading="lazy"
+                  decoding="async"
                 >
               </div>
               <div class="award-badge-caption">
@@ -1091,6 +1186,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=25" defer></script>
+  <script src="script.js?v=32" defer></script>
 </body>
 </html>
