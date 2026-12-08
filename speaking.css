@@ -314,22 +314,10 @@
   gap: 1.35rem;
 }
 
-@media (min-width: 680px) {
-  .featured-talks-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1020px) {
-  .featured-talks-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 .featured-talk-card {
   display: flex;
   flex-direction: column;
-  contain: layout paint style;
+  contain: style;
   background: var(--pure-white);
   border: 1px solid rgba(19, 80, 56, 0.15);
   border-radius: var(--radius-lg);
@@ -498,6 +486,104 @@
   gap: 0.45rem;
   margin-top: auto;
   padding-top: 0.55rem;
+}
+
+@media (min-width: 680px) {
+  .featured-talks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.35rem;
+    row-gap: 0;
+  }
+
+  .featured-talk-card--latest {
+    grid-column: 1 / -1;
+    margin-bottom: 1.35rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .featured-talk-card--latest .featured-talk-header {
+    grid-column: 1 / -1;
+  }
+
+  .featured-talk-card--latest .featured-thumb-link {
+    width: 100%;
+    height: 100%;
+    border-bottom: none;
+    border-right: 1px solid rgba(19, 80, 56, 0.12);
+  }
+
+  .featured-talk-card--latest .featured-thumb-img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .featured-talk-card--latest .featured-talk-body {
+    padding: clamp(1.35rem, 2.5vw, 1.85rem);
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  .featured-talk-card--latest .featured-talk-title {
+    font-size: clamp(1.18rem, 1.9vw, 1.4rem);
+    line-height: 1.24;
+  }
+
+  .featured-talk-card--latest .featured-talk-actions {
+    margin-top: 0.35rem;
+    padding-top: 0;
+  }
+
+  .featured-talks-grid .featured-talk-card:not(.featured-talk-card--latest) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .featured-talks-grid .featured-talk-card:not(.featured-talk-card--latest) .featured-talk-header,
+  .featured-talks-grid .featured-talk-card:not(.featured-talk-card--latest) .featured-thumb-link {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .featured-talks-grid .featured-talk-card:not(.featured-talk-card--latest) .featured-talk-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+    align-items: start;
+    align-self: stretch;
+  }
+
+  .featured-talks-grid .featured-talk-card:not(.featured-talk-card--latest) .talk-venues {
+    margin-top: 0.62rem;
+  }
+
+  .featured-talks-grid .featured-talk-card:not(.featured-talk-card--latest) .featured-talk-actions {
+    margin-top: 0.62rem;
+    align-self: end;
+  }
+}
+
+@media (min-width: 680px) and (max-width: 1019px) {
+  .featured-talks-grid .featured-talk-card:nth-child(n + 4) {
+    margin-top: 1.35rem;
+  }
+}
+
+@media (min-width: 1020px) {
+  .featured-talks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .featured-talks-grid .featured-talk-card:nth-child(n + 5) {
+    margin-top: 1.35rem;
+  }
 }
 
 /* ==========================================================================
@@ -769,12 +855,15 @@
   contain: layout style;
   background: var(--pure-white);
   border: 1px solid rgba(19, 80, 56, 0.14);
-  border-radius: var(--radius-md);
-  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-lg);
+  padding: 0 0 1.25rem;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  box-shadow: 0 10px 24px -18px rgba(11, 51, 34, 0.20);
+  box-shadow:
+    0 14px 28px -18px rgba(11, 51, 34, 0.24),
+    0 2px 8px rgba(11, 51, 34, 0.05);
   transition:
     transform 180ms var(--ease-out),
     border-color 180ms ease;
@@ -793,13 +882,31 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.45rem;
+  padding: 0.72rem 1.35rem;
+  margin-bottom: 0.25rem;
+  background: linear-gradient(135deg, var(--sand-bg) 0%, #e6f4ec 100%);
+  border-bottom: 1px solid rgba(19, 80, 56, 0.16);
 }
 
 .media-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
   font-family: var(--font-mono);
   font-size: 0.69rem;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--cobalt-700);
+}
+
+.media-card-meta::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #168a59;
+  flex-shrink: 0;
 }
 
 .lang-pill {
@@ -817,7 +924,7 @@
 .media-card .flag-badge {
   border: 1.5px solid rgba(19, 80, 56, 0.45);
   box-shadow:
-    0 0 0 2px #edf8f2,
+    0 0 0 2px rgba(255, 255, 255, 0.78),
     0 2px 6px rgba(11, 51, 34, 0.18);
   transition: none;
 }
@@ -838,7 +945,8 @@
   gap: 0.32rem;
   padding: 0.14rem 0.22rem 0.14rem 0.48rem;
   border-radius: 6px;
-  background: #edf8f2;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(19, 80, 56, 0.14);
 }
 
 .flag-subs-cc {
@@ -874,12 +982,32 @@
   color: var(--ink-700);
 }
 
+.media-card > .media-card-title,
+.media-card > .media-card-desc,
+.media-card > .media-card-actions {
+  padding-inline: 1.35rem;
+}
+
 .media-card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-top: auto;
   padding-top: 0.45rem;
+}
+
+@media (min-width: 760px) {
+  .media-card--featured {
+    grid-column: 1 / -1;
+  }
+
+  .media-card--featured .media-card-title {
+    font-size: 1.18rem;
+  }
+
+  .media-card--featured .media-card-desc {
+    max-width: 68ch;
+  }
 }
 
 /* Compact YouTube Channel Strip */
