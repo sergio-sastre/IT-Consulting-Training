@@ -1619,20 +1619,9 @@ button {
   gap: 0.95rem;
 }
 
-@media (min-width: 560px) {
-  .impact-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 980px) {
-  .impact-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .impact-card {
   position: relative;
+  min-width: 0;
   isolation: isolate;
   contain: style;
   transform: translate3d(0, 0, 0);
@@ -1683,6 +1672,7 @@ button {
 
 .impact-eyebrow {
   align-self: flex-start;
+  justify-self: start;
   display: inline-flex;
   align-items: flex-start;
   gap: 0.36rem;
@@ -1710,6 +1700,11 @@ button {
 
 .impact-number {
   padding-inline: 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.22em;
+  row-gap: 0.1rem;
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 2.9vw, 2.3rem);
   font-weight: 800;
@@ -1721,6 +1716,7 @@ button {
 .impact-number-sub {
   font-size: 0.92rem;
   font-weight: 500;
+  line-height: 1.25;
   letter-spacing: 0;
   color: #7ef0b0;
 }
@@ -1754,15 +1750,39 @@ button {
 }
 
 @media (min-width: 560px) {
+  .impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.95rem;
+    row-gap: 0.38rem;
+  }
+
+  .impact-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    row-gap: 0.38rem;
+    align-items: start;
+  }
+
   .impact-viz {
+    margin-top: 0;
     min-height: 110px;
+    align-self: stretch;
     justify-content: center;
   }
 }
 
+@media (min-width: 560px) and (max-width: 979px) {
+  .impact-card:nth-child(n + 3) {
+    margin-top: calc(0.95rem - 0.38rem);
+  }
+}
+
 @media (min-width: 980px) {
-  .impact-label {
-    min-height: 2.6em;
+  .impact-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr auto;
   }
 }
 
@@ -1819,9 +1839,15 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.64rem;
+  line-height: 1.3;
   color: rgba(233, 245, 238, 0.72);
+}
+
+.viz-caption > :last-child {
+  text-align: right;
 }
 
 .viz-caption-amber {

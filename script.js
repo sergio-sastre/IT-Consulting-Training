@@ -642,7 +642,7 @@
   const releaseGrid = document.getElementById('viz-release-grid');
   if (releaseGrid) {
     // 52 weeks (1 full year): <5 low-criticality issue markers across the span
-    const lowCritIndices = new Set([8, 21, 35, 47]);
+    const lowCritIndices = new Set([3, 22, 31, 50]);
     const frag = document.createDocumentFragment();
     for (let i = 0; i < 52; i += 1) {
       const tick = document.createElement('span');
