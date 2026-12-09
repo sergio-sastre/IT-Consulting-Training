@@ -54,11 +54,16 @@
   const desktopNavLinks = document.querySelectorAll('.header-nav .nav-pill');
 
   if (siteHeader && navMenuToggle && desktopNavLinks.length > 0) {
+    const mobileBackdrop = document.createElement('div');
+    mobileBackdrop.className = 'mobile-nav-backdrop';
+    mobileBackdrop.setAttribute('aria-hidden', 'true');
+
     const mobilePanel = document.createElement('nav');
     mobilePanel.className = 'mobile-nav-panel';
     mobilePanel.id = 'mobile-nav-panel';
     mobilePanel.setAttribute('aria-label', 'Mobile navigation');
-    mobilePanel.hidden = true;
+    mobilePanel.setAttribute('aria-hidden', 'true');
+    mobilePanel.inert = true;
 
     const panelContainer = document.createElement('div');
     panelContainer.className = 'container';
@@ -86,32 +91,43 @@
 
     panelContainer.appendChild(panelList);
     mobilePanel.appendChild(panelContainer);
+    siteHeader.appendChild(mobileBackdrop);
     siteHeader.appendChild(mobilePanel);
 
+    let isMenuOpen = false;
+
     function setMenuOpen(open) {
-      mobilePanel.hidden = !open;
+      isMenuOpen = open;
+      mobilePanel.classList.toggle('is-open', open);
+      mobileBackdrop.classList.toggle('is-open', open);
+      mobilePanel.setAttribute('aria-hidden', String(!open));
+      mobilePanel.inert = !open;
       navMenuToggle.setAttribute('aria-expanded', String(open));
       navMenuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
     }
 
     navMenuToggle.addEventListener('click', () => {
-      setMenuOpen(mobilePanel.hidden);
+      setMenuOpen(!isMenuOpen);
+    });
+
+    mobileBackdrop.addEventListener('click', () => {
+      setMenuOpen(false);
     });
 
     document.querySelectorAll('[data-contact-modal]').forEach((trigger) => {
       trigger.addEventListener('click', () => {
-        if (!mobilePanel.hidden) setMenuOpen(false);
+        if (isMenuOpen) setMenuOpen(false);
       });
     });
 
     document.addEventListener('click', (event) => {
-      if (!mobilePanel.hidden && !siteHeader.contains(event.target)) {
+      if (isMenuOpen && !siteHeader.contains(event.target)) {
         setMenuOpen(false);
       }
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !mobilePanel.hidden) {
+      if (event.key === 'Escape' && isMenuOpen) {
         setMenuOpen(false);
         navMenuToggle.focus();
       }
@@ -119,7 +135,7 @@
 
     const desktopMedia = window.matchMedia('(min-width: 760px)');
     const handleDesktopChange = (event) => {
-      if (event.matches && !mobilePanel.hidden) {
+      if (event.matches && isMenuOpen) {
         setMenuOpen(false);
       }
     };
@@ -314,11 +330,11 @@
           "Hi Sergio,\n\nWe're interested in a Testing & CI/CD audit for our Android team.\n\n- Team / Company:\n- Main pain points:\n- Target timeframe:\n"
       },
       workshop: {
-        eyebrow: 'Verification-Driven AI Workshops',
+        eyebrow: 'Team Workshops — AI, Testing & Compose',
         title: 'Book a workshop',
-        subject: 'Workshop Inquiry — Verification-Driven AI Workshops',
+        subject: 'Workshop Inquiry — Android Team Workshop',
         body:
-          "Hi Sergio,\n\nWe'd like to inquire about a Verification-Driven AI workshop for our team.\n\n- Team / Company & size:\n- Preferred format (Remote / Munich / On-site):\n- Topics or goals:\n"
+          "Hi Sergio,\n\nWe'd like to inquire about a hands-on Android workshop for our team (e.g. AI-driven workflows, screenshot/UI testing, or Compose).\n\n- Team / Company & size:\n- Preferred format (Remote / Munich / On-site):\n- Topics or goals:\n"
       },
       general: {
         eyebrow: 'Get in Touch',

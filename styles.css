@@ -272,15 +272,65 @@ button {
   display: block;
 }
 
-.mobile-nav-panel[hidden] {
-  display: none;
+.mobile-nav-backdrop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1;
+  background: rgba(11, 51, 34, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    visibility 220ms ease;
+}
+
+.mobile-nav-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .mobile-nav-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 2;
   border-top: 1px solid var(--rule);
+  border-bottom: 1px solid rgba(11, 51, 34, 0.1);
   background: rgba(244, 251, 247, 0.98);
-  box-shadow: 0 20px 40px -24px rgba(11, 51, 34, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 22px 44px -16px rgba(11, 51, 34, 0.26);
   padding-block: 0.65rem 0.95rem;
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 220ms;
+}
+
+.mobile-nav-panel.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-backdrop,
+  .mobile-nav-panel {
+    transition: none;
+    transform: none;
+  }
 }
 
 .mobile-nav-list {
@@ -359,6 +409,7 @@ button {
   }
 
   .nav-menu-toggle,
+  .mobile-nav-backdrop,
   .mobile-nav-panel {
     display: none !important;
   }
