@@ -140,8 +140,16 @@
 }
 
 @media (max-width: 560px) {
+  .resume-meta-strip {
+    justify-content: center;
+  }
+
   .resume-meta-divider {
     display: none;
+  }
+
+  .resume-lang-list {
+    justify-content: center;
   }
 }
 
