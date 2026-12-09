@@ -72,10 +72,15 @@
     panelList.className = 'mobile-nav-list';
 
     desktopNavLinks.forEach((pill) => {
+      if (pill.hidden) return;
       const link = document.createElement('a');
       link.className = 'mobile-nav-link';
       link.href = pill.getAttribute('href') || '#';
-      link.textContent = pill.textContent.trim();
+      link.textContent = pill.textContent.replace(/\s+/g, ' ').trim();
+
+      if (pill.hasAttribute('data-cohort-promo')) {
+        link.setAttribute('data-cohort-promo', '');
+      }
 
       if (pill.getAttribute('aria-current') === 'page' || pill.classList.contains('nav-pill--active')) {
         link.classList.add('is-active');
@@ -1067,7 +1072,23 @@
     }
   }
 
-  // 10. Copyright Year
+  // 10. Cohort Waitlist Placeholder Handler (active until a real provider action URL is wired)
+  const waitlistForm = document.getElementById('cohort-waitlist-form');
+  if (waitlistForm && waitlistForm.getAttribute('data-waitlist-placeholder') === 'true') {
+    waitlistForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const statusEl = document.getElementById('cohort-waitlist-status');
+      const emailInput = document.getElementById('waitlist-email');
+      if (statusEl) {
+        const emailVal = emailInput ? emailInput.value.trim() : '';
+        statusEl.textContent =
+          `Preview mode: "${emailVal || 'your email'}" was not submitted yet. Connect a free waitlist provider (Buttondown, Kit, or MailerLite) in cohort.html to start collecting signups.`;
+        statusEl.hidden = false;
+      }
+    });
+  }
+
+  // 11. Copyright Year
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());

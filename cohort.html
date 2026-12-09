@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Stop Babysitting AI Code: Verification-Driven Engineering | Sergio Sastre Flórez</title>
+  <meta
+    name="description"
+    content="Founding cohort workshop for individual KMP &amp; Android engineers: embed fast, reliable verification guardrails across business logic and UI without flaky E2E bloat. Starting April."
+  >
+  <meta name="author" content="Sergio Sastre Flórez">
+  <link rel="canonical" href="https://sergio-sastre.github.io/cohort.html">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sergio Sastre Flórez">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Stop Babysitting AI Code: Verification-Driven Engineering">
+  <meta
+    property="og:description"
+    content="Founding cohort workshop for individual KMP &amp; Android engineers: verify expected behavior fast across business logic and UI without flaky E2E suites. Est. April."
+  >
+  <meta property="og:url" content="https://sergio-sastre.github.io/cohort.html">
+  <meta property="og:image" content="https://sergio-sastre.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stop Babysitting AI Code: Verification-Driven Engineering by Sergio Sastre Flórez">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Gio_Sastre">
+  <meta name="twitter:title" content="Stop Babysitting AI Code: Verification-Driven Engineering">
+  <meta
+    name="twitter:description"
+    content="Founding cohort workshop for individual KMP &amp; Android engineers: verify expected behavior fast across business logic and UI without flaky E2E suites. Est. April."
+  >
+  <meta name="twitter:image" content="https://sergio-sastre.github.io/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Stop Babysitting AI Code: Verification-Driven Engineering by Sergio Sastre Flórez">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css?v=112">
+  <link rel="stylesheet" href="cohort.css?v=6">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-start">
+        <button
+          type="button"
+          class="nav-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+        >
+          <svg class="nav-menu-icon nav-menu-icon--open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+          <svg class="nav-menu-icon nav-menu-icon--close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <a href="./" class="brand" id="brand-link">
+          <img src="assets/sergio-avatar.jpg" alt="" class="brand-mark" width="32" height="32" aria-hidden="true">
+          <span>Sergio Sastre Flórez</span>
+          <span class="brand-role">/ Lead Engineer</span>
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="./" class="nav-pill">Home</a>
+        <a href="cohort.html" class="nav-pill nav-pill--active nav-pill--new" aria-current="page" data-cohort-promo>
+          AI Cohort <span class="nav-pill-badge">New</span>
+        </a>
+        <a href="speaking.html" class="nav-pill">Talks &amp; Workshops</a>
+        <a href="resume.html" class="nav-pill">Resume</a>
+        <button
+          type="button"
+          class="btn btn--primary btn--sm"
+          data-contact-modal
+          data-contact-topic="workshop"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>Get in Touch</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Cohort Hero -->
+    <section class="cohort-hero">
+      <div class="container">
+        <div class="cohort-hero-grid">
+          <div class="cohort-hero-inner">
+            <span class="cohort-eyebrow">
+              <span class="cohort-pill-dot" aria-hidden="true"></span>
+              Founding Cohort &middot; For Individual Engineers &middot; Est. April
+            </span>
+
+            <h1 class="cohort-headline">
+              Stop Babysitting AI Code: <span class="cohort-headline-accent">Verification-Driven Engineering</span>
+            </h1>
+
+            <p class="cohort-lead">
+              A live, hands-on multi-week cohort (~2 hours/week) for individual
+              <strong>Kotlin Multiplatform &amp; Android engineers</strong>.
+              Learn how to embed fast verification guardrails across <strong>business logic and UI</strong> &mdash;
+              so AI can generate code without breaking existing functionality, and without drowning in slow, flaky E2E tests.
+            </p>
+
+            <p class="cohort-summary-line">
+              ~2 hrs/week across several weeks &middot; KMP core + Android-specific sessions &middot; Founding-cohort discount
+            </p>
+
+            <div class="cohort-hero-actions">
+              <a href="#waitlist" class="btn btn--primary">
+                <span>Join the Waitlist &amp; Get Early-Bird Access</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="#why-verification" class="btn btn--ghost">
+                <span>Why this workshop?</span>
+              </a>
+            </div>
+
+            <p class="cohort-instructor-note">
+              Led by <strong>Sergio Sastre Flórez</strong> &middot; Android GDE &middot; 2024 Google Open Source Peer Bonus &middot; 600k+ monthly OSS downloads.
+            </p>
+          </div>
+
+          <div class="cohort-hero-media">
+            <img
+              src="assets/cohort-ai-verification.png"
+              alt="3D AI robot with a verification shield and passing test checklist"
+              class="cohort-hero-img"
+              width="320"
+              height="320"
+              decoding="async"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Why Verification with AI Matters Now -->
+    <section class="cohort-section" id="why-verification">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">The Real Bottleneck</span>
+          <h2 class="section-title">Why verification with AI matters now.</h2>
+        </div>
+
+        <div class="cohort-cards-grid cohort-cards-grid--3">
+          <article class="cohort-card reveal">
+            <span class="cohort-card-num">01</span>
+            <h3 class="cohort-card-title">Verification is the new bottleneck</h3>
+            <p class="cohort-card-desc">
+              AI can generate hundreds of lines of Kotlin in seconds. Without guardrails embedded into
+              your workflow, you spend your saved time babysitting every diff and hunting regressions after merge.
+            </p>
+          </article>
+
+          <article class="cohort-card reveal">
+            <span class="cohort-card-num">02</span>
+            <h3 class="cohort-card-title">Going all-in on E2E tests kills fast feedback</h3>
+            <p class="cohort-card-desc">
+              When engineers try to verify AI changes, most reach straight for E2E tests &mdash; and end up
+              maintaining thousands of slow, brittle tests that fail continuously and stall development.
+            </p>
+          </article>
+
+          <article class="cohort-card reveal">
+            <span class="cohort-card-num">03</span>
+            <h3 class="cohort-card-title">Verify expected behavior fast &mdash; logic &amp; UI</h3>
+            <p class="cohort-card-desc">
+              Knowing <em>how</em> to verify a change at the right layer gives AI fast, trustworthy feedback
+              across shared KMP business logic and UI (plus Android-specific layers) without E2E bloat.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. What You'll Walk Away With -->
+    <section class="cohort-section cohort-section--tinted" id="outcomes">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Practical Outcomes</span>
+          <h2 class="section-title">What you'll build and take back to work.</h2>
+        </div>
+
+        <div class="cohort-cards-grid cohort-cards-grid--2">
+          <article class="cohort-card cohort-card--outcome reveal">
+            <h3 class="cohort-card-title">Verification-first AI loops</h3>
+            <p class="cohort-card-desc">
+              Structure tasks so AI iterates against fast, deterministic checks (behavior-focused tests,
+              contract checks, and property-based testing) rather than guessing in the dark.
+            </p>
+          </article>
+
+          <article class="cohort-card cohort-card--outcome reveal">
+            <h3 class="cohort-card-title">UI &amp; preview verification without pain</h3>
+            <p class="cohort-card-desc">
+              Combine Composable Previews, screenshot testing, and AI-assisted TDD to catch visual and
+              state regressions early &mdash; across shared Compose Multiplatform and Android UI.
+            </p>
+          </article>
+
+          <article class="cohort-card cohort-card--outcome reveal">
+            <h3 class="cohort-card-title">Clear KMP vs. Android boundaries</h3>
+            <p class="cohort-card-desc">
+              Know exactly what to verify in shared KMP modules versus what deserves Android-specific
+              tooling, avoiding brittle tests and slow feedback loops.
+            </p>
+          </article>
+
+          <article class="cohort-card cohort-card--outcome reveal">
+            <h3 class="cohort-card-title">Reusable guardrails &amp; playbooks</h3>
+            <p class="cohort-card-desc">
+              Leave with concrete workflows, prompt patterns, and verification checklists you can apply
+              to your own codebase between sessions &mdash; not just slides that collect dust.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Who It's For & Format -->
+    <section class="cohort-section" id="format">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Audience &amp; Structure</span>
+          <h2 class="section-title">Designed for working KMP &amp; Android engineers.</h2>
+        </div>
+
+        <div class="cohort-split-grid">
+          <article class="cohort-card cohort-card--detailed reveal">
+            <span class="cohort-card-eyebrow">Who It's For</span>
+            <h3 class="cohort-card-title">KMP engineers &mdash; plus Android-focused deep dives</h3>
+            <ul class="cohort-list">
+              <li>
+                <strong>Kotlin Multiplatform developers</strong> who want practical, repeatable verification
+                workflows for AI-assisted development.
+              </li>
+              <li>
+                <strong>Android engineers</strong> adopting or evaluating KMP who want to keep high quality
+                standards while moving faster with AI.
+              </li>
+              <li>
+                <strong>Scope transparency:</strong> Core sessions apply to KMP in general, with selected
+                sessions focusing on Android-specific tooling and verification workflows.
+              </li>
+            </ul>
+          </article>
+
+          <article class="cohort-card cohort-card--detailed reveal">
+            <span class="cohort-card-eyebrow">Multi-Week Format</span>
+            <h3 class="cohort-card-title">A couple of hours per week, over several weeks</h3>
+            <ul class="cohort-list">
+              <li>
+                <strong>Paced for real schedules:</strong> Short weekly sessions (~2 hrs/week) instead of
+                cramming everything into a single exhausting day.
+              </li>
+              <li>
+                <strong>Apply between sessions:</strong> Try each technique on real code during the week
+                and bring your questions back to the next live session.
+              </li>
+              <li>
+                <strong>Hands-on &amp; interactive:</strong> Live demos, guided exercises, and direct Q&amp;A
+                in a small cohort setting.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Founding Cohort Perks -->
+    <section class="cohort-section cohort-section--founding" id="founding-cohort">
+      <div class="container">
+        <div class="cohort-founding-banner reveal">
+          <div class="cohort-founding-head">
+            <span class="cta-pill">
+              <span class="cta-pill-dot" aria-hidden="true"></span>
+              First Edition &middot; Founding Cohort
+            </span>
+            <h2 class="cohort-founding-title">Why join the very first cohort?</h2>
+            <p class="cohort-founding-desc">
+              This is the first time I'm running this multi-week workshop for individuals. Joining the
+              Founding Cohort comes with advantages future editions won't have:
+            </p>
+          </div>
+
+          <div class="cohort-perks-grid">
+            <div class="cohort-perk">
+              <h3>Founding Member Discount</h3>
+              <p>Special first-edition pricing exclusively for waitlist subscribers who register early.</p>
+            </div>
+            <div class="cohort-perk">
+              <h3>Small, Capped Group</h3>
+              <p>Limited seats so you get direct Q&amp;A, code feedback, and discussion on your real workflows.</p>
+            </div>
+            <div class="cohort-perk">
+              <h3>Help Shape the Syllabus</h3>
+              <p>Before April, waitlist members can vote on topics, tools, and verification pain points to prioritize.</p>
+            </div>
+            <div class="cohort-perk">
+              <h3>Early-Bird Priority</h3>
+              <p>Waitlist gets private access to registration before any remaining seats open publicly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Waitlist Signup -->
+    <section class="cohort-section" id="waitlist">
+      <div class="container">
+        <div class="cohort-waitlist-card reveal">
+          <div class="cohort-waitlist-copy">
+            <span class="section-eyebrow">Estimated Start: April</span>
+            <h2 class="cohort-waitlist-title">Get updates &amp; Founding Cohort early access.</h2>
+            <p class="cohort-waitlist-desc">
+              Join the waitlist to receive behind-the-scenes progress as I build the workshop, occasional
+              AI verification tips, syllabus polls, and first access to the founding-cohort discount.
+            </p>
+          </div>
+
+          <!--
+            WAITLIST TOOL INTEGRATION:
+            Replace action="#" with your free newsletter/waitlist form endpoint (e.g., Buttondown, Kit, or MailerLite)
+            and remove data-waitlist-placeholder="true".
+          -->
+          <form
+            class="cohort-waitlist-form"
+            id="cohort-waitlist-form"
+            action="#"
+            method="post"
+            data-waitlist-placeholder="true"
+          >
+            <div class="cohort-form-group">
+              <label for="waitlist-email" class="cohort-form-label">Work or personal email</label>
+              <input
+                type="email"
+                id="waitlist-email"
+                name="email"
+                class="cohort-form-input"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="cohort-form-group">
+              <label for="waitlist-topic" class="cohort-form-label">
+                Biggest AI verification challenge right now <span class="cohort-form-optional">(optional)</span>
+              </label>
+              <input
+                type="text"
+                id="waitlist-topic"
+                name="challenge"
+                class="cohort-form-input"
+                placeholder="e.g., flaky UI tests, reviewing AI PRs, Compose Multiplatform previews..."
+              >
+            </div>
+
+            <button type="submit" class="btn btn--primary cohort-waitlist-submit">
+              <span>Join the Waitlist</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+
+            <p class="cohort-form-note">
+              No spam and no commitment to enroll. Unsubscribe anytime.
+            </p>
+
+            <div class="cohort-form-status" id="cohort-waitlist-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Compact FAQ -->
+    <section class="cohort-section cohort-section--tinted" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Questions</span>
+          <h2 class="section-title">Frequently asked questions.</h2>
+        </div>
+
+        <div class="cohort-faq-list reveal">
+          <details class="cohort-faq-item">
+            <summary class="cohort-faq-question">When does the workshop start?</summary>
+            <p class="cohort-faq-answer">
+              The estimated start is <strong>April</strong>. Exact dates, session times, and the final multi-week
+              schedule will be shared with waitlist subscribers first.
+            </p>
+          </details>
+
+          <details class="cohort-faq-item">
+            <summary class="cohort-faq-question">Is this for KMP only, or also Android engineers?</summary>
+            <p class="cohort-faq-answer">
+              The core workflow and verification techniques are designed for <strong>Kotlin Multiplatform</strong>
+              engineers in general, and selected sessions will cover <strong>Android-specific</strong> verification
+              tooling and UI practices. If you work with Kotlin/Compose on Android or KMP, you'll feel right at home.
+            </p>
+          </details>
+
+          <details class="cohort-faq-item">
+            <summary class="cohort-faq-question">Does joining the waitlist commit me to buying a seat?</summary>
+            <p class="cohort-faq-answer">
+              Not at all. Joining the waitlist simply keeps you in the loop with progress updates, lets you
+              help shape the topics, and gives you early access to the Founding Cohort discount when registration opens.
+            </p>
+          </details>
+
+          <details class="cohort-faq-item">
+            <summary class="cohort-faq-question">Can I expense this with my company's learning budget?</summary>
+            <p class="cohort-faq-answer">
+              Yes &mdash; proper invoices/receipts will be provided for all participants so you can use
+              your company's training or L&amp;D budget.
+            </p>
+          </details>
+
+          <details class="cohort-faq-item">
+            <summary class="cohort-faq-question">Want a private workshop for your whole team instead?</summary>
+            <p class="cohort-faq-answer">
+              I also run tailored 1&ndash;2 day workshops directly for engineering teams.
+              <button
+                type="button"
+                class="cohort-inline-link"
+                data-contact-modal
+                data-contact-topic="workshop"
+              >Get in touch to discuss a team workshop &rarr;</button>
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span id="current-year">2026</span> Sergio Sastre Flórez &middot; Munich &middot; ES / EN / DE</div>
+      <div class="footer-links">
+        <a href="./" class="footer-link">Home</a>
+        <a href="cohort.html" class="footer-link" data-cohort-promo>AI Cohort</a>
+        <a href="speaking.html" class="footer-link">Talks &amp; Workshops</a>
+        <a href="resume.html" class="footer-link">Resume</a>
+        <a href="https://www.linkedin.com/in/sergio-sastre-florez-75b62754/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <a href="https://github.com/sergio-sastre" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="impressum.html" class="footer-link">Impressum</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=34" defer></script>
+</body>
+</html>

@@ -3810,3 +3810,288 @@ dialog.contact-modal::backdrop {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Upcoming AI Cohort Promo — Announcement Bar, Nav Badge & Services Spotlight
+   ========================================================================== */
+[hidden] {
+  display: none !important;
+}
+
+/* Uncomment the line below to hide all AI Cohort promos & nav links site-wide while iterating: */
+[data-cohort-promo] { display: none !important; }
+
+.nav-pill--new {
+  display: none;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+@media (min-width: 760px) {
+  .nav-pill--new {
+    display: inline-flex;
+  }
+}
+
+.nav-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--cobalt-tint-hover);
+  color: var(--cobalt-700);
+  line-height: 1.3;
+}
+
+.cohort-promo-bar {
+  background:
+    radial-gradient(circle 280px at 14% 50%, rgba(61, 220, 132, 0.16), transparent 72%),
+    linear-gradient(95deg, #0b3322 0%, #134631 55%, #0e3a27 100%);
+  color: rgba(244, 251, 247, 0.94);
+  border-bottom: 1px solid rgba(126, 240, 176, 0.18);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.cohort-promo-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.75rem;
+  padding-block: 0.58rem;
+  text-align: center;
+}
+
+.cohort-promo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(61, 220, 132, 0.16);
+  border: 1px solid rgba(126, 240, 176, 0.34);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8bf5ba;
+  white-space: nowrap;
+}
+
+.cohort-promo-text {
+  color: rgba(244, 251, 247, 0.92);
+}
+
+.cohort-promo-text strong {
+  color: var(--pure-white);
+  font-weight: 700;
+}
+
+.cohort-promo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  color: #8bf5ba;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.cohort-promo-link:hover {
+  color: var(--pure-white);
+}
+
+/* Full-width Featured Cohort Spotlight placed above the 3 company cards in #services */
+.cohort-spotlight {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 0;
+  margin-bottom: clamp(1.9rem, 3.4vw, 2.5rem);
+  background: var(--pure-white);
+  border: 1.5px solid rgba(22, 138, 89, 0.34);
+  color: var(--ink-950);
+  box-shadow:
+    0 18px 38px -20px rgba(11, 51, 34, 0.28),
+    0 4px 12px rgba(11, 51, 34, 0.06);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  transition:
+    transform 240ms var(--ease-out),
+    border-color 220ms ease,
+    box-shadow 240ms var(--ease-out);
+}
+
+.cohort-spotlight:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(22, 138, 89, 0.54);
+  box-shadow:
+    0 24px 46px -18px rgba(11, 51, 34, 0.36),
+    0 8px 18px rgba(11, 51, 34, 0.08);
+}
+
+@media (min-width: 860px) {
+  .cohort-spotlight {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  }
+}
+
+.cohort-spotlight-body {
+  padding: clamp(1.65rem, 3.2vw, 2.35rem);
+  background:
+    radial-gradient(circle 340px at 8% 92%, rgba(22, 138, 89, 0.06), transparent 70%),
+    var(--pure-white);
+}
+
+.cohort-spotlight-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cobalt-700);
+}
+
+.cohort-spotlight-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cobalt-600);
+  box-shadow: 0 0 0 3px rgba(22, 138, 89, 0.22);
+}
+
+.cohort-spotlight-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+  margin: 0 0 0.7rem;
+  color: var(--ink-950);
+}
+
+.cohort-spotlight-accent {
+  display: block;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  background: linear-gradient(125deg, #1d7250 0%, #168a59 55%, #0f6845 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cohort-spotlight-desc {
+  margin: 0 0 1.15rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-700);
+}
+
+.cohort-spotlight-desc strong {
+  color: var(--ink-950);
+}
+
+.cohort-spotlight-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+
+.cohort-spotlight-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cohort-spotlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--cobalt-600);
+}
+
+.cohort-spotlight-list strong {
+  color: var(--ink-950);
+}
+
+.cohort-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem 1.15rem;
+}
+
+.cohort-spotlight-note {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--cobalt-700);
+}
+
+.cohort-spotlight-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  background:
+    radial-gradient(circle 220px at 50% 48%, rgba(61, 220, 132, 0.16), transparent 72%),
+    linear-gradient(155deg, #16593e 0%, #0d3b28 100%);
+  border-top: 1px solid rgba(11, 51, 34, 0.14);
+}
+
+@media (min-width: 860px) {
+  .cohort-spotlight-media {
+    border-top: none;
+    border-left: 1px solid rgba(11, 51, 34, 0.14);
+  }
+}
+
+.cohort-spotlight-img {
+  width: clamp(190px, 22vw, 248px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(4, 20, 13, 0.45));
+}
+
+.services-group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.services-group-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
