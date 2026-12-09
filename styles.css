@@ -2475,8 +2475,8 @@ button {
   position: relative;
   overflow: hidden;
   padding: 1.45rem clamp(1.5rem, 3vw, 2rem) 1.3rem;
-  background: linear-gradient(180deg, #ddf1e6 0%, #ebf7f0 100%);
-  border-bottom: 1px solid rgba(19, 80, 56, 0.13);
+  background: linear-gradient(135deg, var(--sand-deep) 0%, var(--sand-bg) 100%);
+  border-bottom: 1px solid rgba(19, 80, 56, 0.18);
 }
 
 .oss-card .proof-metric,
