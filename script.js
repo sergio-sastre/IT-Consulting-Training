@@ -1,6 +1,54 @@
 (function () {
   'use strict';
 
+  // 0. Umami Analytics Helper (queues early events until deferred Umami script loads)
+  const PAGE_NAME = (() => {
+    const seg = window.location.pathname.split('/').pop() || 'index.html';
+    const clean = seg.replace(/\.html$/i, '').toLowerCase();
+    return clean === 'index' || clean === '' ? 'home' : clean;
+  })();
+
+  const pendingAnalyticsEvents = [];
+  let analyticsFlushTimer = null;
+
+  function flushAnalyticsQueue() {
+    if (!window.umami || typeof window.umami.track !== 'function') return false;
+    while (pendingAnalyticsEvents.length > 0) {
+      const item = pendingAnalyticsEvents.shift();
+      try {
+        window.umami.track(item.name, item.data);
+      } catch (_) {
+        // Ignore analytics errors
+      }
+    }
+    return true;
+  }
+
+  function trackEvent(name, data) {
+    if (window.umami && typeof window.umami.track === 'function') {
+      try {
+        window.umami.track(name, data);
+      } catch (_) {
+        // Ignore analytics errors
+      }
+      return;
+    }
+
+    pendingAnalyticsEvents.push({ name, data });
+    if (!analyticsFlushTimer) {
+      let attempts = 0;
+      analyticsFlushTimer = window.setInterval(() => {
+        attempts += 1;
+        if (flushAnalyticsQueue() || attempts >= 25) {
+          window.clearInterval(analyticsFlushTimer);
+          analyticsFlushTimer = null;
+        }
+      }, 200);
+    }
+  }
+
+  window.addEventListener('load', flushAnalyticsQueue, { once: true });
+
   // 1. Scroll Reveal (progressive enhancement — never hides above-the-fold or no-JS content)
   const revealElements = document.querySelectorAll('.reveal');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -311,6 +359,7 @@
   const printBtn = document.getElementById('print-resume-btn');
   if (printBtn) {
     printBtn.addEventListener('click', () => {
+      trackEvent('resume-print', { page: PAGE_NAME });
       window.print();
     });
   }
@@ -358,6 +407,7 @@
     let copyBadgeEl = null;
     let copyResetTimer = null;
     let currentTopic = CONTACT_TOPICS.general;
+    let currentTopicKey = 'general';
 
     const DEFAULT_COPY_LABEL = 'Copy email address';
     const DEFAULT_COPY_BADGE = 'Copy';
@@ -533,6 +583,7 @@
       dialog.querySelectorAll('[data-contact-action]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const action = btn.getAttribute('data-contact-action');
+          trackEvent('contact-action', { action, topic: currentTopicKey, page: PAGE_NAME });
           const email = getContactEmail();
           const subject = encodeURIComponent(currentTopic.subject);
           const body = encodeURIComponent(currentTopic.body);
@@ -590,7 +641,9 @@
       trigger.addEventListener('click', (event) => {
         event.preventDefault();
         const topicKey = trigger.getAttribute('data-contact-topic') || 'general';
-        currentTopic = CONTACT_TOPICS[topicKey] || CONTACT_TOPICS.general;
+        currentTopicKey = CONTACT_TOPICS[topicKey] ? topicKey : 'general';
+        currentTopic = CONTACT_TOPICS[currentTopicKey];
+        trackEvent('contact-open', { topic: currentTopicKey, page: PAGE_NAME });
 
         const dialog = ensureContactModal();
         eyebrowEl.textContent = currentTopic.eyebrow;
@@ -1072,18 +1125,21 @@
     }
   }
 
-  // 10. Cohort Waitlist Placeholder Handler (active until a real provider action URL is wired)
+  // 10. Cohort Waitlist Tracking & Placeholder Handler
   const waitlistForm = document.getElementById('cohort-waitlist-form');
-  if (waitlistForm && waitlistForm.getAttribute('data-waitlist-placeholder') === 'true') {
+  if (waitlistForm) {
     waitlistForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const statusEl = document.getElementById('cohort-waitlist-status');
-      const emailInput = document.getElementById('waitlist-email');
-      if (statusEl) {
-        const emailVal = emailInput ? emailInput.value.trim() : '';
-        statusEl.textContent =
-          `Preview mode: "${emailVal || 'your email'}" was not submitted yet. Connect a free waitlist provider (Buttondown, Kit, or MailerLite) in cohort.html to start collecting signups.`;
-        statusEl.hidden = false;
+      trackEvent('waitlist-submit', { page: PAGE_NAME });
+      if (waitlistForm.getAttribute('data-waitlist-placeholder') === 'true') {
+        event.preventDefault();
+        const statusEl = document.getElementById('cohort-waitlist-status');
+        const emailInput = document.getElementById('waitlist-email');
+        if (statusEl) {
+          const emailVal = emailInput ? emailInput.value.trim() : '';
+          statusEl.textContent =
+            `Preview mode: "${emailVal || 'your email'}" was not submitted yet. Connect a free waitlist provider (Buttondown, Kit, or MailerLite) in cohort.html to start collecting signups.`;
+          statusEl.hidden = false;
+        }
       }
     });
   }
@@ -1092,5 +1148,70 @@
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // 12. Umami Outbound Link Click Tracking & Section Scroll Tracking
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link || link.hasAttribute('data-umami-event')) return;
+
+    const rawHref = (link.getAttribute('href') || '').trim();
+    if (!rawHref || rawHref.startsWith('#')) return;
+
+    const label = (
+      link.getAttribute('aria-label') ||
+      link.getAttribute('title') ||
+      link.textContent ||
+      rawHref
+    )
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 80);
+
+    if (rawHref.startsWith('mailto:')) {
+      trackEvent('outbound-click', { host: 'mailto', label, page: PAGE_NAME });
+      return;
+    }
+
+    let parsedUrl = null;
+    try {
+      parsedUrl = new URL(link.href, window.location.href);
+    } catch (_) {
+      return;
+    }
+
+    if (
+      (parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:') &&
+      parsedUrl.host !== window.location.host
+    ) {
+      trackEvent('outbound-click', {
+        host: parsedUrl.host.replace(/^www\./, ''),
+        label,
+        page: PAGE_NAME
+      });
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const trackedSections = document.querySelectorAll('section[id], section[data-track-section]');
+    if (trackedSections.length > 0) {
+      const seenSections = new Set();
+      const sectionObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const sectionName = el.getAttribute('data-track-section') || el.id;
+            if (!sectionName || seenSections.has(sectionName)) return;
+            seenSections.add(sectionName);
+            trackEvent('section-view', { section: sectionName, page: PAGE_NAME });
+            obs.unobserve(el);
+          });
+        },
+        { rootMargin: '0px 0px -20% 0px', threshold: 0.05 }
+      );
+
+      trackedSections.forEach((sec) => sectionObserver.observe(sec));
+    }
   }
 })();
