@@ -131,6 +131,8 @@ button {
 }
 
 .header-inner {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -248,6 +250,8 @@ button {
   color: var(--ink-800);
   cursor: pointer;
   flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
     background-color 160ms ease,
     border-color 160ms ease,

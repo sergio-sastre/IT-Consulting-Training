@@ -159,7 +159,46 @@
       navMenuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
     }
 
-    navMenuToggle.addEventListener('click', () => {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchMoved = false;
+    let lastTouchToggleAt = 0;
+
+    navMenuToggle.addEventListener(
+      'touchstart',
+      (event) => {
+        if (event.touches.length !== 1) return;
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+        touchMoved = false;
+      },
+      { passive: true }
+    );
+
+    navMenuToggle.addEventListener(
+      'touchmove',
+      (event) => {
+        if (event.touches.length !== 1) return;
+        const dx = Math.abs(event.touches[0].clientX - touchStartX);
+        const dy = Math.abs(event.touches[0].clientY - touchStartY);
+        if (dx > 10 || dy > 10) {
+          touchMoved = true;
+        }
+      },
+      { passive: true }
+    );
+
+    navMenuToggle.addEventListener('touchend', (event) => {
+      if (touchMoved) return;
+      event.preventDefault();
+      event.stopPropagation();
+      lastTouchToggleAt = Date.now();
+      setMenuOpen(!isMenuOpen);
+    });
+
+    navMenuToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (Date.now() - lastTouchToggleAt < 450) return;
       setMenuOpen(!isMenuOpen);
     });
 

@@ -145,7 +145,10 @@
   }
 
   .resume-meta-divider {
-    display: none;
+    flex-basis: 100%;
+    width: 100%;
+    height: 1px;
+    background: rgba(19, 80, 56, 0.14);
   }
 
   .resume-lang-list {
